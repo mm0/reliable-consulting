@@ -43,9 +43,13 @@ export default function Resume() {
           <div className="col-md-12 text-center">
             <h3>
               <i className="fa fa-file-pdf-o" aria-hidden="true"></i>{' '}
-              <a target="_blank" rel="noreferrer" href="/MattMargolinResume.pdf">Download Compact</a>
+              <a target="_blank" rel="noreferrer" href="/MattMargolinResume.pdf">Compact</a>
               {' | '}
-              <a target="_blank" rel="noreferrer" href="/MattMargolinResume-Full.pdf">Download Full</a>
+              <a target="_blank" rel="noreferrer" href="/MattMargolinResume-ATS.pdf">Compact (ATS)</a>
+              {' | '}
+              <a target="_blank" rel="noreferrer" href="/MattMargolinResume-Full.pdf">Full</a>
+              {' | '}
+              <a target="_blank" rel="noreferrer" href="/MattMargolinResume-Full-ATS.pdf">Full (ATS)</a>
             </h3>
           </div>
         </div>
