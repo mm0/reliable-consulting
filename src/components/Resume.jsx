@@ -73,30 +73,10 @@ export default function Resume() {
           <h3 className="text-uppercase"><u>Summary</u></h3>
           <br />
           <div className="resume-info text-center">
-            <p>I am a professional and reliable Software Engineering Consultant.</p>
-            <p>I enjoy providing the cloud infrastructure and software development services required to start and manage successful online businesses.</p>
-            <p>I enjoy a good challenge and expanding my technical knowledge while providing creative solutions. I would like to be part of a collaborative and dynamic engineering team to contribute from my previous experiences and continue to grow as a software engineer.</p>
+            <p>{resume.tagline}</p>
             <div className="clear"></div>
           </div>
         </div>
-        <br /><br />
-        <div className="row-fluid">
-          <h3 className="text-uppercase"><u>Education</u></h3>
-          <br />
-          <div className="resume-education-single">
-            <div className="left">
-              <div className="resume-education-single-location">New York, NY</div>
-              <div className="resume-education-single-dates">August 2006 - May 2010</div>
-            </div>
-            <div className="right">
-              <div className="resume-education-single-school">New York University, College of Arts and Science</div>
-              <div className="resume-education-single-major">BA Economics and Computer Science</div>
-              <div className="resume-education-single-minor">Mathematics Minor</div>
-            </div>
-          </div>
-          <div className="clear"></div>
-        </div>
-        <br />
       </div>
       <div className="resume-body row-fluid">
         <div className="col-md-12">
@@ -135,6 +115,23 @@ export default function Resume() {
           {skills.map((skill, i) => (
             <div key={i} className="resume-skills-single">{skill}</div>
           ))}
+        </div>
+        <div className="col-md-12">
+          <br />
+          <h3 className="text-uppercase"><u>Education</u></h3>
+          <br />
+          <div className="resume-education-single">
+            <div className="left">
+              <div className="resume-education-single-location">New York, NY</div>
+              <div className="resume-education-single-dates">August 2006 - May 2010</div>
+            </div>
+            <div className="right">
+              <div className="resume-education-single-school">New York University, College of Arts and Science</div>
+              <div className="resume-education-single-major">BA Economics and Computer Science</div>
+              <div className="resume-education-single-minor">Mathematics Minor</div>
+            </div>
+          </div>
+          <div className="clear"></div>
         </div>
       </div>
     </div>
