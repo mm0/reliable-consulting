@@ -31,9 +31,9 @@
     {
       "label": "Languages & Tools",
       "items": [
-        "Python", "Go", "Java", "Groovy", "Bash", "CueLang", "Git", "Linux",
+        "Bash", "CueLang", "Git", "Go", "Groovy", "Java", "JavaScript", "JSON", "Linux",
         {"text": "Make", "in": ["full"]},
-        "YAML", "JSON"
+        "Python", "YAML"
       ]
     },
     {
