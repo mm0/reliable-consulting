@@ -66,7 +66,7 @@ export default function Upwork() {
       <div className="reviews">
         {shown.map(r => (
           <figure key={r.title + r.date} className="review">
-            <div className="review-top"><Stars rating={r.rating} /><span className="review-date">{r.date}</span></div>
+            <div className="review-top"><Stars rating={r.rating} /></div>
             <blockquote>{r.quote}</blockquote>
             <figcaption>{r.title}</figcaption>
             {r.endorsed && r.endorsed.length > 0 && (

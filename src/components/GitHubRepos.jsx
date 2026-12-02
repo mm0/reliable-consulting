@@ -2,13 +2,20 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import useReveal from '../useReveal'
 
-// Live repo cards from GitHub's public API. Falls back to the static text if the request fails
-// (offline, or the unauthenticated rate limit).
-const repos = [
-  { repo: 'mm0/pod-battery', desc: 'Free, open-source macOS app that tracks AirPods battery health, drain rate, and charge cycles over time.' },
-  { repo: 'cherryservers/terraform-provider-cherryservers', desc: 'Terraform provider for Cherry Servers.' },
-  { repo: 'mm0/free-passport-photo-maker', desc: 'Free browser-based passport photo cropper and print sheet maker.' },
-]
+import { repos } from '../data/githubRepos'
+
+// Repo cards. Details come from /github-repos.json, a snapshot written at build time, so visitors
+// never hit GitHub's unauthenticated rate limit (403s). In dev there is no snapshot, so it falls
+// back to the live API. If both fail, the cards show the static text.
+let snapshot // shared by all cards: one request, not one per card
+const loadSnapshot = () => {
+  if (!snapshot) {
+    snapshot = fetch('/github-repos.json')
+      .then(r => (r.ok ? r.json() : null))
+      .catch(() => null)
+  }
+  return snapshot
+}
 
 const langColors = {
   Swift: '#f05138', Go: '#00add8', JavaScript: '#f1e05a', PHP: '#4f5d95',
@@ -29,21 +36,19 @@ function RepoCard({ item, index }) {
 
   useEffect(() => {
     let cancelled = false
-    // Cache for an hour per tab so page changes don't re-hit GitHub's unauthenticated rate limit.
-    const key = `gh:${item.repo}`
-    try {
-      const hit = JSON.parse(sessionStorage.getItem(key))
-      if (hit && Date.now() - hit.t < 3600 * 1000) { setData(hit.d); return }
-    } catch (e) {}
-    fetch(`https://api.github.com/repos/${item.repo}`)
-      .then(r => (r.ok ? r.json() : null))
-      .then(d => {
-        if (cancelled || !d) return
-        const slim = { description: d.description, language: d.language, stargazers_count: d.stargazers_count, pushed_at: d.pushed_at }
-        try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: slim })) } catch (e) {}
-        setData(slim)
-      })
-      .catch(() => {})
+    loadSnapshot().then(snap => {
+      if (cancelled) return
+      if (snap && snap[item.repo]) { setData(snap[item.repo]); return }
+      if (snap) return // snapshot exists but lacks this repo: keep the static text
+      // No snapshot (dev server): ask GitHub directly.
+      fetch(`https://api.github.com/repos/${item.repo}`)
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => {
+          if (cancelled || !d) return
+          setData({ description: d.description, language: d.language, stargazers_count: d.stargazers_count, pushed_at: d.pushed_at })
+        })
+        .catch(() => {})
+    })
     return () => { cancelled = true }
   }, [item.repo])
 

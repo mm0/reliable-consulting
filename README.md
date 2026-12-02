@@ -45,7 +45,7 @@ Most content is plain data, not markup:
 | `src/data/caseStudies.js` | Case study pages. `draft: true` makes a "Coming soon" placeholder (noindexed, not in the sitemap) |
 | `src/data/upwork.js` | Upwork reviews. Totals and insight counts are in `src/components/Upwork.jsx` |
 | `src/components/Contributions.jsx` | PRs to other projects, with merged / incorporated / open status |
-| `src/components/GitHubRepos.jsx` | Repos shown as live GitHub cards |
+| `src/data/githubRepos.js` | Repos shown as GitHub cards. Details (description, language, stars, last push) are fetched at build time into `dist/github-repos.json`, so visitors never call GitHub's API. Set `GITHUB_TOKEN` in CI for a higher rate limit. If a fetch fails the build continues and the card uses its static text. |
 
 Images are WebP where size matters. Keep screenshots at most 1600px wide.
 

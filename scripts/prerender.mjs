@@ -9,7 +9,7 @@ const dist = path.resolve(process.argv[2] || 'dist')
 const ssrDir = path.resolve(process.argv[3] || 'dist-ssr')
 const ORIGIN = 'https://www.reliable.consulting'
 
-const { render, routes, meta } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
+const { render, routes, meta, githubRepos } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -36,6 +36,24 @@ function page(url, { is404 = false } = {}) {
   if (is404 || m.noindex) html = html.replace('</head>', '  <meta name="robots" content="noindex">\n</head>')
   return html
 }
+
+// Snapshot of GitHub repo details for the repo cards (see src/components/GitHubRepos.jsx).
+// Never fails the build: repos that can't be fetched are left out and the cards use their static text.
+// Set GITHUB_TOKEN in CI for a higher rate limit.
+const snapshot = {}
+for (const { repo } of githubRepos) {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}`, {
+      headers: { 'User-Agent': 'reliable-consulting-build', ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) },
+    })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    const d = await res.json()
+    snapshot[repo] = { description: d.description, language: d.language, stargazers_count: d.stargazers_count, pushed_at: d.pushed_at }
+  } catch (e) {
+    console.warn(`prerender: could not fetch ${repo} (${e.message}); using static text`)
+  }
+}
+fs.writeFileSync(path.join(dist, 'github-repos.json'), JSON.stringify(snapshot))
 
 for (const url of routes) {
   const file = url === '/' ? path.join(dist, 'index.html') : path.join(dist, url, 'index.html')

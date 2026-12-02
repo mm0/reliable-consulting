@@ -4,6 +4,7 @@ import { StaticRouter } from 'react-router-dom/server'
 import App from './App'
 import { projectData } from './data/projects'
 import { caseStudies } from './data/caseStudies'
+export { repos as githubRepos } from './data/githubRepos'
 
 // Used at build time by scripts/prerender.mjs: renders each route to static HTML.
 
