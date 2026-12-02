@@ -3,12 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <title>Matt Margolin - Software, Cloud, DevOps Engineer</title>
-  <meta name="description" content="Matt Margolin - Software, DevOps Engineer">
+  <meta name="description" content="Matt Margolin: Tech Lead with 15+ years building CI/CD platforms, cloud infrastructure and AI-assisted engineering tooling.">
   <meta name="author" content="Matt Margolin">
+  <link rel="canonical" href="https://www.reliable.consulting/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="reliable.consulting">
+  <meta property="og:title" content="Matt Margolin - Software, Cloud, DevOps Engineer">
+  <meta property="og:description" content="Tech Lead with 15+ years building CI/CD platforms, cloud infrastructure and AI-assisted engineering tooling.">
+  <meta property="og:url" content="https://www.reliable.consulting/">
+  <meta property="og:image" content="https://www.reliable.consulting/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Matt Margolin - Software, Cloud, DevOps Engineer">
+  <meta name="twitter:description" content="Tech Lead with 15+ years building CI/CD platforms, cloud infrastructure and AI-assisted engineering tooling.">
+  <meta name="twitter:image" content="https://www.reliable.consulting/img/og.png">
+  <script>
+    // Apply the theme before first paint to avoid a flash: the visitor's saved choice if any,
+    // otherwise light by day (7am-7pm local time) and dark by night.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') { var h = new Date().getHours(); t = h >= 7 && h < 19 ? 'light' : 'dark'; }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css?family=Ek+Mukta:200,300,400,500,600,700,800|Heebo|Muli:300,400,300i,300italic,400italic|Open+Sans:300,300i|Tauri|Oswald"
-        rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Non-blocking: the page paints with fallback fonts, then swaps once these load. -->
+  <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@500;600;700&display=swap">
+  <noscript><link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@500;600;700&display=swap"></noscript>
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png">
   <link rel="manifest" href="/img/site.webmanifest">
@@ -17,25 +46,11 @@
   <meta name="msapplication-TileColor" content="#da532c">
   <meta name="msapplication-TileImage" content="/img/mstile-144x144.png">
   <meta name="msapplication-config" content="/img/browserconfig.xml">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="color-scheme" content="dark light">
 </head>
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
-  <script>
-    (function (i, s, o, g, r, a, m) {
-      i['GoogleAnalyticsObject'] = r;
-      i[r] = i[r] || function () {
-        (i[r].q = i[r].q || []).push(arguments)
-      }, i[r].l = 1 * new Date();
-      a = s.createElement(o),
-        m = s.getElementsByTagName(o)[0];
-      a.async = 1;
-      a.src = g;
-      m.parentNode.insertBefore(a, m)
-    })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
-    ga('create', 'UA-43611249-1', '2m.io');
-    ga('send', 'pageview');
-  </script>
 </body>
 </html>

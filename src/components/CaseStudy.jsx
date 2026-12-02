@@ -1,0 +1,85 @@
+import { Link, useParams } from 'react-router-dom'
+import { useEffect } from 'react'
+import { caseStudies, context } from '../data/caseStudies'
+import NotFound from './NotFound'
+
+export default function CaseStudy() {
+  const { slug } = useParams()
+  const study = caseStudies.find(c => c.slug === slug)
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [slug])
+
+  if (!study) return <NotFound />
+
+  const others = caseStudies.filter(c => c.slug !== slug)
+
+  if (study.draft) {
+    return (
+      <div className="page wrap">
+        <Link className="back" to="/">← Back home</Link>
+        <div className="cs-context">Post</div>
+        <h1 className="page-title" style={{ marginTop: 4 }}>{study.title}</h1>
+        <span className="soon-tag">Coming soon</span>
+        <p className="cs-summary">This post is in progress. Check back soon.</p>
+        <div className="cs-cta">
+          <div>
+            <strong>Want to talk about hiring or interviewing now?</strong>
+            <p>Book a call and we'll talk it through.</p>
+          </div>
+          <Link to="/schedule" className="btn btn-primary">Book a consultation</Link>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="page wrap">
+      <Link className="back" to="/">← Back home</Link>
+      <div className="cs-context">{context}</div>
+      <h1 className="page-title" style={{ marginTop: 4 }}>{study.title}</h1>
+
+      <div className="cs-metric">
+        <div className="cs-metric-value grad">{study.metric}</div>
+        <div className="cs-metric-label">{study.metricLabel}</div>
+      </div>
+
+      <p className="cs-summary">{study.summary}</p>
+
+      <div className="cs-grid">
+        <section>
+          <h2 className="cs-h">What I did</h2>
+          <ul className="cs-list">
+            {study.did.map(d => <li key={d}>{d}</li>)}
+          </ul>
+        </section>
+        <section>
+          <h2 className="cs-h">Tools</h2>
+          <div className="chips">
+            {study.tools.map(t => <span key={t} className="chip">{t}</span>)}
+          </div>
+        </section>
+      </div>
+
+      <div className="cs-cta">
+        <div>
+          <strong>Want results like this?</strong>
+          <p>Book a call and we'll talk about your platform, pipelines and cloud bill.</p>
+        </div>
+        <Link to="/schedule" className="btn btn-primary">Book a consultation</Link>
+      </div>
+
+      <h2 className="cs-h" style={{ marginTop: 56 }}>More results</h2>
+      <div className="grid">
+        {others.map(o => (
+          <Link key={o.slug} to={`/results/${o.slug}`} className="card">
+            {o.draft ? <span className="soon-tag">Coming soon</span> : <div className="stat-value grad">{o.metric}</div>}
+            <p>{o.draft ? o.summary : o.metricLabel}</p>
+            <span className="card-link">{o.title} →</span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  )
+}

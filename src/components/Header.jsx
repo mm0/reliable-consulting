@@ -1,104 +1,88 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
+import Logo from './Logo'
+
+const navItems = [
+  { path: '/', label: 'Home' },
+  { path: '/portfolio', label: 'Portfolio' },
+  { path: '/about', label: 'About' },
+  { path: '/resume', label: 'Resume' },
+  { path: '/links', label: 'Links' },
+  { path: '/schedule', label: 'Schedule' },
+]
+
+// Light by day (7am-7pm local time), dark by night. Same rule as the inline script in index.html.
+const timeTheme = () => {
+  const h = new Date().getHours()
+  return h >= 7 && h < 19 ? 'light' : 'dark'
+}
+
+const savedTheme = () => {
+  try {
+    const t = localStorage.getItem('theme')
+    return t === 'light' || t === 'dark' ? t : null
+  } catch (e) { return null }
+}
 
 export default function Header() {
   const location = useLocation()
-  const [shrink, setShrink] = useState(false)
-  const [collapsed, setCollapsed] = useState(true)
-
+  const [open, setOpen] = useState(false)
+  // Rendered on the server at build time, so start from a fixed value and sync with the page's
+  // real theme (set before first paint by the inline script in index.html) once mounted.
+  const [theme, setTheme] = useState('dark')
   useEffect(() => {
-    const handleScroll = () => {
-      setShrink(window.scrollY > 120)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    setTheme(document.documentElement.getAttribute('data-theme') || timeTheme())
   }, [])
 
-  useEffect(() => {
-    setCollapsed(true)
-  }, [location])
-
-  const isActive = (path) => {
-    if (path === '/') return location.pathname === '/' || location.pathname === '/home'
-    return location.pathname.startsWith(path)
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    setTheme(next)
+    document.documentElement.setAttribute('data-theme', next)
+    try { localStorage.setItem('theme', next) } catch (e) {}
   }
 
-  const navItems = [
-    { path: '/', label: 'Home', key: 'home-menu' },
-    { path: '/portfolio', label: 'Portfolio', key: 'portfolio-menu' },
-    { path: '/about', label: 'About', key: 'about-menu' },
-    { path: '/resume', label: 'Resume', key: 'resume-menu' },
-    { path: '/contact', label: 'Contact', key: 'contact-menu' },
-    { path: '/links', label: 'Links', key: 'links-menu' },
-  ]
+  useEffect(() => setOpen(false), [location])
+
+  // With no saved choice, follow the clock: re-check every few minutes so a long-open tab flips at 7am/7pm.
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (savedTheme()) return
+      const next = timeTheme()
+      document.documentElement.setAttribute('data-theme', next)
+      setTheme(next)
+    }, 5 * 60 * 1000)
+    return () => clearInterval(id)
+  }, [])
 
   return (
-    <header className={`noise navbar navbar-fixed-top${shrink ? ' shrink' : ''}`} role="banner">
-      <div className="container-fluid">
-        <div className="navbar-header">
-          <div className="navbar-header-container col-lg-4 col-md-4 col-sm-4 col-xs-9">
-            <Link className="navbar-brand" to="/">
-              <picture>
-                <source srcSet="/img/resp/RC_full-phone-portrait.png, /img/resp/RC_full-phone-portrait_2x.png 2x"
-                        media="(max-width: 784px) and (orientation: portrait)" />
-                <source srcSet="/img/resp/RC_full-phone-landscape.png, /img/resp/RC_full-phone-landscape_2x.png 2x"
-                        media="(max-width: 784px) and (orientation: landscape)" />
-                <source srcSet="/img/resp/RC_full-tablet-portrait.png, /img/resp/RC_full-tablet-portrait_2x.png 2x"
-                        media="(min-width: 785px) and (max-width: 1024px) and (orientation: portrait)" />
-                <source srcSet="/img/resp/RC_full-tablet-landscape.png, /img/resp/RC_full-tablet-landscape_2x.png 2x"
-                        media="(min-width: 785px) and (max-width: 1024px) and (orientation: landscape)" />
-                <source srcSet="/img/RC_full.png" media="(min-width: 1025px)" />
-                <img alt="Matt Margolin 2m.io" />
-              </picture>
-            </Link>
-          </div>
-          <div className="col-xs-3">
-            <button className="navbar-toggle" type="button"
-                    onClick={() => setCollapsed(!collapsed)}>
-              <span className="sr-only">Toggle navigation</span>
-              <span className="icon-bar"></span>
-              <span className="icon-bar"></span>
-              <span className="icon-bar"></span>
-            </button>
-          </div>
-          <nav className={`collapse navbar-collapse bs-navbar-collapse col-sm-8 col-md-8 pull-right${collapsed ? '' : ' in'}`}
-               role="navigation">
-            <ul className="nav navbar-nav">
-              {navItems.flatMap((item, i) => {
-                const items = []
-                if (i > 0) items.push(<li key={`div-${i}`} className="nav-icon nav-divider">|</li>)
-                items.push(
-                  <li key={item.key} className={`${item.key}${isActive(item.path) ? ' active' : ''}`}>
-                    {item.path === '/links' ? (
-                      <a href="#" onClick={(e) => {
-                        e.preventDefault()
-                        const footer = document.querySelector('footer')
-                        if (footer) footer.scrollIntoView({ behavior: 'smooth' })
-
-                        // Animate the footer icons
-                        const links = document.querySelectorAll('footer .links a')
-                        links.forEach((link, i) => {
-                          setTimeout(() => link.classList.add('ui-state-hovered'), 300 * i)
-                          setTimeout(() => link.classList.remove('ui-state-hovered'), 300 * i + 100 * (i + 1))
-                        })
-
-                        if (window.matchMedia('(max-width: 768px)').matches) setCollapsed(true)
-                      }}>
-                        {item.label}
-                      </a>
-                    ) : (
-                      <Link to={item.path}
-                            onClick={() => { if (window.matchMedia('(max-width: 768px)').matches) setCollapsed(true) }}>
-                        {item.label}
-                      </Link>
-                    )}
-                  </li>
-                )
-                return items
-              })}
-            </ul>
-          </nav>
-        </div>
+    <header className="site-header" role="banner">
+      <div className="wrap">
+        <Link className="brand" to="/">
+          <Logo />
+          <span>reliable<span className="brand-dim">.consulting</span></span>
+        </Link>
+        <button className="theme-toggle" type="button" onClick={toggleTheme}
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+                title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
+          <i className={`fa ${theme === 'dark' ? 'fa-sun-o' : 'fa-moon-o'}`} aria-hidden="true"></i>
+        </button>
+        <button className="nav-toggle" type="button" aria-expanded={open}
+                onClick={() => setOpen(!open)}>
+          <span className="sr-only">Toggle navigation</span>
+          <i className="fa fa-bars" aria-hidden="true"></i>
+        </button>
+        <nav aria-label="Main">
+          <ul className={`nav${open ? ' open' : ''}`}>
+            {navItems.map((item, i) => (
+              <li key={item.path} style={{ '--i': i }}>
+                <NavLink to={item.path} end={item.path === '/'}
+                         className={({ isActive }) => (isActive ? 'active' : undefined)}>
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </header>
   )

@@ -6,8 +6,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 RUN echo "www.reliable.consulting" > dist/CNAME && \
-    touch dist/.nojekyll && \
-    cp dist/index.html dist/404.html
+    touch dist/.nojekyll
 
 FROM scratch AS dist
 COPY --from=build /app/dist /dist

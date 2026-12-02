@@ -1,13 +1,19 @@
 #!/bin/bash
 set -e
 
-echo "Building site..."
-npm run build
+echo "Building client bundle..."
+npx vite build
+
+echo "Building server bundle (used to prerender)..."
+npx vite build --ssr src/entry-server.jsx --outDir dist-ssr
+
+echo "Prerendering routes to static HTML..."
+node scripts/prerender.mjs dist dist-ssr
 
 echo "Restoring GitHub Pages files..."
 echo "www.reliable.consulting" > dist/CNAME
 touch dist/.nojekyll
-cp dist/index.html dist/404.html
+# dist/404.html is a real prerendered page (scripts/prerender.mjs); don't overwrite it.
 
 echo "Committing dist changes..."
 git add dist/

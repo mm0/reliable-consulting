@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import Reveal from './Reveal'
 import resume from '../data/resume.json'
 
 // resume.json is synced from the resume-latex repo by its CI. Do not edit it here.
@@ -33,111 +34,81 @@ const { contact } = resume
 
 export default function Resume() {
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0 })
   }, [])
 
+  const pdfs = [
+    ['/MattMargolinResume.pdf', 'Compact'],
+    ['/MattMargolinResume-ATS.pdf', 'Compact (ATS)'],
+    ['/MattMargolinResume-Full.pdf', 'Full'],
+    ['/MattMargolinResume-Full-ATS.pdf', 'Full (ATS)'],
+  ]
+
   return (
-    <div className="container-fluid resume-container">
-      <div className="resume-top col-md-12">
-        <div className="row-fluid">
-          <div className="col-md-12 text-center">
-            <h3>
-              <i className="fa fa-file-pdf-o" aria-hidden="true"></i>{' '}
-              <a target="_blank" rel="noreferrer" href="/MattMargolinResume.pdf">Compact</a>
-              {' | '}
-              <a target="_blank" rel="noreferrer" href="/MattMargolinResume-ATS.pdf">Compact (ATS)</a>
-              {' | '}
-              <a target="_blank" rel="noreferrer" href="/MattMargolinResume-Full.pdf">Full</a>
-              {' | '}
-              <a target="_blank" rel="noreferrer" href="/MattMargolinResume-Full-ATS.pdf">Full (ATS)</a>
-            </h3>
-          </div>
-        </div>
-        <div className="row-fluid">
-          <div className="col-md-6 pull-right text-right">
-            <h4 className="resume-email">
-              <i className="fa fa-envelope-o" aria-hidden="true"></i>{' '}
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            </h4>
-            <h4 className="resume-url">
-              <i className="fa fa-bookmark-o" aria-hidden="true"></i>{' '}
-              <a href={contact.homepage.url}>{contact.homepage.url}</a>
-            </h4>
-            <br />
-          </div>
-          <div className="col-md-6">
-            <h2 className="text-left">Matt Margolin</h2>
-            <h4 className="text-left">Los Angeles, CA, USA</h4>
-          </div>
-          <div className="clear"></div>
-        </div>
-        <div className="row-fluid"><hr /></div>
-        <div className="row-fluid">
-          <br />
-          <h3 className="text-uppercase"><u>Summary</u></h3>
-          <br />
-          <div className="resume-info text-center">
-            <p>{resume.tagline}</p>
-            <div className="clear"></div>
-          </div>
-        </div>
+    <div className="page wrap resume">
+      <div className="resume-links" style={{ marginTop: 28 }}>
+        {pdfs.map(([href, label]) => (
+          <a key={href} className="btn" target="_blank" rel="noreferrer" href={href}>
+            <i className="fa fa-file-pdf-o" aria-hidden="true"></i> {label}
+          </a>
+        ))}
       </div>
-      <div className="resume-body row-fluid">
-        <div className="col-md-12">
-          <br />
-          <div className="resume-work">
-            <h3><u>WORK EXPERIENCE</u></h3>
-            <br />
-            {workExperience.map((job, i) => (
-              <div key={i}>
-                <div className="resume-work-single">
-                  <div className="left">
-                    <div className="resume-work-single-location">{job.location}</div>
-                    <div className="resume-work-single-dates">{job.dates}</div>
-                  </div>
-                  <div className="right">
-                    <div className="resume-work-single-company">{job.company}</div>
-                    <div className="resume-work-single-title">{job.title}</div>
-                    <div className="resume-work-single-description">
-                      <ul className="list-unstyled">
-                        {job.items.map((item, j) => <li key={j}>{item}</li>)}
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="clear"></div>
-                </div>
-                <br />
-              </div>
-            ))}
-          </div>
+      <div className="resume-head">
+        <div>
+          <h1>Matt Margolin</h1>
+          <p>Los Angeles, CA, USA</p>
         </div>
-        <br />
-        <div className="col-md-12">
-          <br />
-          <h3 className="text-uppercase"><u>Professional Skills</u></h3>
-          <br />
-          {skills.map((skill, i) => (
-            <div key={i} className="resume-skills-single">{skill}</div>
-          ))}
-        </div>
-        <div className="col-md-12">
-          <br />
-          <h3 className="text-uppercase"><u>Education</u></h3>
-          <br />
-          <div className="resume-education-single">
-            <div className="left">
-              <div className="resume-education-single-location">New York, NY</div>
-              <div className="resume-education-single-dates">August 2006 - May 2010</div>
-            </div>
-            <div className="right">
-              <div className="resume-education-single-school">New York University, College of Arts and Science</div>
-              <div className="resume-education-single-major">BA Economics and Computer Science</div>
-              <div className="resume-education-single-minor">Mathematics Minor</div>
-            </div>
-          </div>
-          <div className="clear"></div>
-        </div>
+        <p>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a><br />
+          <a href={contact.homepage.url}>{contact.homepage.url}</a>
+        </p>
       </div>
+
+      <section className="resume-section">
+        <h2>Summary</h2>
+        <p className="big-question">{resume.tagline}</p>
+      </section>
+
+      <section className="resume-section">
+        <h2>Work experience</h2>
+        {workExperience.map((job, i) => (
+          <Reveal key={i} className="job">
+            <div className="job-meta">
+              <div>{job.dates}</div>
+              <div>{job.location}</div>
+            </div>
+            <div>
+              <div className="job-company">{job.company}</div>
+              <div className="job-title">{job.title}</div>
+              <ul>
+                {job.items.map((item, j) => <li key={j}>{item}</li>)}
+              </ul>
+            </div>
+          </Reveal>
+        ))}
+      </section>
+
+      <section className="resume-section">
+        <h2>Professional skills</h2>
+        <div className="chips">
+          {skills.map((skill, i) => <span key={i} className="chip">{skill}</span>)}
+        </div>
+      </section>
+
+      <section className="resume-section">
+        <h2>Education</h2>
+        <div className="job">
+          <div className="job-meta">
+            <div>August 2006 - May 2010</div>
+            <div>New York, NY</div>
+          </div>
+          <div>
+            <div className="job-company">New York University, College of Arts and Science</div>
+            <div className="job-title">BA Economics and Computer Science</div>
+            <div className="job-meta">Mathematics Minor</div>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

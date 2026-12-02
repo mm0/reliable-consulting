@@ -4,19 +4,16 @@ export default function ScrollToTop() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setVisible(window.scrollY > 120)
-    window.addEventListener('scroll', handleScroll)
+    const handleScroll = () => setVisible(window.scrollY > 400)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const scrollUp = () => window.scrollTo({ top: 0, behavior: 'smooth' })
-
   return (
-    <a id="scroll-to-top"
-       className={`scroll-to-top-show${visible ? '' : ' hide'}`}
-       onClick={scrollUp}
+    <a id="scroll-to-top" className={visible ? '' : 'hide'} role="button" aria-label="Scroll to top"
+       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
        style={{ cursor: 'pointer' }}>
-      <i className="fa fa-angle-up"></i>
+      <i className="fa fa-angle-up" aria-hidden="true"></i>
     </a>
   )
 }

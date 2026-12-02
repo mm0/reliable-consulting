@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 export default function Contact() {
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0 })
     // Load Calendly widget script
     const script = document.createElement('script')
     script.src = 'https://calendly.com/assets/external/widget.js'
@@ -14,38 +14,23 @@ export default function Contact() {
   }, [])
 
   return (
-    <div id="contact_container" className="container">
-      <div className="row">
-        <div className="text-center lead">Contact Me</div>
-      </div>
-      <div className="col-md-5 col-md-offset-1">
-        <br />
-        <div className="row">
-          <div className="row">
-            <div className="col-md-12 col-md-offset-1">
-              <h5>Feel free to reach out via email or schedule a consultation.</h5>
-            </div>
-          </div>
-          <br />
-          <div className="row">
-            <div className="col-md-12 col-md-offset-1">
-              <a href="mailto:matt.margolin@gmail.com" id="contact_submit" className="pull-right btn btn-primary">
-                <i className="fa fa-envelope-o" aria-hidden="true" style={{ marginRight: '10px' }}></i>
-                <span>Send Email</span>
-              </a>
-            </div>
-          </div>
+    <div className="page wrap">
+      <h1 className="page-title">Schedule</h1>
+      <p className="page-sub">Book a consultation, or send an email if you'd rather write first.</p>
+      <div className="contact-grid">
+        <div className="contact-card">
+          <h3>Say hello</h3>
+          <p>Feel free to reach out via email or schedule a consultation.</p>
+          <a href="mailto:matt.margolin@gmail.com" className="btn btn-primary">
+            <i className="fa fa-envelope-o" aria-hidden="true"></i>
+            Send email
+          </a>
         </div>
-      </div>
-      <div className="hidden-lg hidden-md hidden-sm">&nbsp;</div>
-      <div className="col-md-6">
-        <div style={{ padding: '20px' }}>
-          <div className="text-center lead">Schedule a Consultation</div>
+        <div className="calendly-wrap">
           <div className="calendly-inline-widget" data-url="https://calendly.com/matt-margolin/consultation"
-               style={{ minWidth: '320px', height: '640px' }}></div>
+               style={{ minWidth: '320px', height: '660px' }}></div>
         </div>
       </div>
-      <div className="clear"></div>
     </div>
   )
 }
