@@ -18,7 +18,7 @@ export default function CaseStudy() {
   if (study.draft) {
     return (
       <div className="page wrap">
-        <Link className="back" to="/">← Back home</Link>
+        <Link className="back" to="/results">← All case studies</Link>
         <div className="cs-context">Post</div>
         <h1 className="page-title" style={{ marginTop: 4 }}>{study.title}</h1>
         <span className="soon-tag">Coming soon</span>
@@ -36,7 +36,7 @@ export default function CaseStudy() {
 
   return (
     <div className="page wrap">
-      <Link className="back" to="/">← Back home</Link>
+      <Link className="back" to="/results">← All case studies</Link>
       <div className="cs-context">{context}</div>
       <h1 className="page-title" style={{ marginTop: 4 }}>{study.title}</h1>
 
@@ -75,8 +75,9 @@ export default function CaseStudy() {
         {others.map(o => (
           <Link key={o.slug} to={`/results/${o.slug}`} className="card">
             {o.draft ? <span className="soon-tag">Coming soon</span> : <div className="stat-value grad">{o.metric}</div>}
+            <h3 className="card-title">{o.title}</h3>
             <p>{o.draft ? o.summary : o.metricLabel}</p>
-            <span className="card-link">{o.title} →</span>
+            <span className="card-link">{o.draft ? 'Preview' : 'Read case study'} →</span>
           </Link>
         ))}
       </div>

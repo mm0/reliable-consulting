@@ -5,6 +5,7 @@ import Logo from './Logo'
 const navItems = [
   { path: '/', label: 'Home' },
   { path: '/portfolio', label: 'Portfolio' },
+  { path: '/results', label: 'Case Studies' },
   { path: '/about', label: 'About' },
   { path: '/resume', label: 'Resume' },
   { path: '/links', label: 'Links' },

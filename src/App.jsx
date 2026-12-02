@@ -6,6 +6,7 @@ import About from './components/About'
 import Contact from './components/Contact'
 import NotFound from './components/NotFound'
 import CaseStudy from './components/CaseStudy'
+import Results from './components/Results'
 import Links from './components/Links'
 import Resume from './components/Resume'
 import Portfolio from './components/Portfolio'
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/projects/:project" element={<Project />} />
+          <Route path="/results" element={<Results />} />
           <Route path="/results/:slug" element={<CaseStudy />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/links" element={<Links />} />

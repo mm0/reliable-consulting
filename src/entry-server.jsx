@@ -23,6 +23,7 @@ const DEFAULT_DESC = 'Tech Lead with 15+ years building CI/CD platforms, cloud i
 const pages = {
   '/': { title: 'Matt Margolin - Software, Cloud, DevOps Engineer', description: DEFAULT_DESC },
   '/portfolio': { title: `Portfolio | ${SITE}`, description: 'Platforms, products and tools built across startups and enterprise teams.' },
+  '/results': { title: `Case studies | ${SITE}`, description: 'Results from platform engineering work: AWS cost, EKS migration, build and deploy speed, and disaster recovery.' },
   '/about': { title: `About | ${SITE}`, description: DEFAULT_DESC },
   '/resume': { title: `Resume | ${SITE}`, description: 'Work experience, skills and education.' },
   '/links': { title: `Links | ${SITE}`, description: 'GitHub, LinkedIn, Upwork, open-source work and contributions.' },
