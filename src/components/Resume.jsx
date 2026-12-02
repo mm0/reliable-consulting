@@ -1,6 +1,27 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Reveal from './Reveal'
 import resume from '../data/resume.json'
+
+// On phones each role shows its first few bullets with a "See more" toggle; wider screens show all of them.
+// The hiding is CSS-only (.job-bullets:not(.open)), so desktop and the prerendered HTML are unaffected.
+const PREVIEW_BULLETS = 3
+
+function JobBullets({ items }) {
+  const [open, setOpen] = useState(false)
+  const extra = items.length - PREVIEW_BULLETS
+  return (
+    <>
+      <ul className={`job-bullets${open ? ' open' : ''}`}>
+        {items.map((item, j) => <li key={j}>{item}</li>)}
+      </ul>
+      {extra > 0 && (
+        <button type="button" className="see-more" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? 'See less' : `See more (${extra})`}
+        </button>
+      )}
+    </>
+  )
+}
 
 // resume.json is synced from the resume-latex repo by its CI. Do not edit it here.
 // This page shows the "full" variant: skip items limited to "compact", and prefer
@@ -22,13 +43,25 @@ const workExperience = resume.jobs.filter(wanted).map((job) => ({
   items: job.bullets.filter(wanted).map(textOf),
 }))
 
-// Skill groups from the resume plus site-only keywords, de-duplicated and sorted.
-const skills = [
-  ...new Map(
-    [...resume.skills.flatMap((group) => group.items.filter(wanted).map(textOf)), ...(resume.site_keywords || [])]
-      .map((skill) => [skill.toLowerCase(), skill])
-  ).values(),
-].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
+// Skills by category, using the resume's own groups in their own order. A skill listed in two groups
+// only appears in the first. Site-only keywords not already covered go in a final "More" group, sorted.
+const seen = new Set()
+const skillGroups = resume.skills
+  .map((group) => ({
+    label: group.label,
+    items: group.items.filter(wanted).map(textOf).filter((skill) => {
+      const key = skill.toLowerCase()
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    }),
+  }))
+  .filter((group) => group.items.length > 0)
+
+const moreSkills = (resume.site_keywords || [])
+  .filter((skill) => !seen.has(skill.toLowerCase()))
+  .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
+if (moreSkills.length > 0) skillGroups.push({ label: 'More', items: moreSkills })
 
 const { contact } = resume
 
@@ -80,9 +113,7 @@ export default function Resume() {
             <div>
               <div className="job-company">{job.company}</div>
               <div className="job-title">{job.title}</div>
-              <ul>
-                {job.items.map((item, j) => <li key={j}>{item}</li>)}
-              </ul>
+              <JobBullets items={job.items} />
             </div>
           </Reveal>
         ))}
@@ -90,8 +121,15 @@ export default function Resume() {
 
       <section className="resume-section">
         <h2>Professional skills</h2>
-        <div className="chips">
-          {skills.map((skill, i) => <span key={i} className="chip">{skill}</span>)}
+        <div className="skill-groups">
+          {skillGroups.map((group) => (
+            <div key={group.label} className="skill-group">
+              <h3 className="skill-label">{group.label}</h3>
+              <div className="chips">
+                {group.items.map((skill) => <span key={skill} className="chip">{skill}</span>)}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
