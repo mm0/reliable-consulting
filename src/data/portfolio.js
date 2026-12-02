@@ -1,7 +1,7 @@
 export const categories = ['Platform', 'Apps', 'Startups', 'Open source']
 
 const left = [
-  { slug: 'allstate-protection-plans', logo: '/img/portfolio/allstate_app.png', alt: 'Allstate Protection Plans', title: 'Software Engineer, DevOps', tags: ['Platform'], desc: 'Previously SquareTrade. Extended warranty and protection plan services for consumer electronics and appliances.' },
+  { slug: 'allstate-protection-plans', logo: '/img/portfolio/allstate_app.png', alt: 'Allstate Protection Plans', title: 'Tech Lead, DevOps', tags: ['Platform'], desc: 'Previously SquareTrade. Extended warranty and protection plan services for consumer electronics and appliances.' },
   { slug: 'cloudoptimizer', logo: '/img/portfolio/logos/cloudoptimizer.png', alt: 'CloudOptimizer', title: 'Software Engineer, DevOps', tags: ['Platform'], desc: 'Public comparison site for cloud providers.' },
   { slug: 'tradesy', logo: '/img/portfolio/logos/tradesy2x.png', alt: 'Tradesy', title: 'Software Engineer, DevOps', tags: ['Platform', 'Startups'], desc: 'As member of the infrastructure team at Tradesy, I was able to ensure the company remained stable and available during a period of high growth.' },
   { slug: 'prolific', logo: '/img/portfolio/logos/prolific.png', alt: 'Prolific Interactive', title: 'Software Engineer', tags: ['Apps'], desc: 'At Prolific Interactive, then a fledgling digital agency, I held the role of Senior Backend Engineer and helped the company become a premier Mobile-first agency.' },
