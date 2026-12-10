@@ -746,4 +746,8 @@ a.stat-link:hover .stat-more, a.stat-link:focus-visible .stat-more { transform: 
 .flow-arrow { color: var(--muted); font-size: 13px; padding: 8px 0; }
 .flow-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 .flow figcaption { color: var(--muted); font-size: 13px; margin-top: 12px; }
-@media (max-width: 560px) { .flow-split { grid-template-columns: 1fr; } }
+.flow-title { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; margin: 14px 0 8px; }
+.rounds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.energy { height: 8px; margin: 8px 0 4px; background: var(--border); border-radius: 4px; }
+.energy span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+@media (max-width: 560px) { .flow-split { grid-template-columns: 1fr; } .rounds { grid-template-columns: 1fr 1fr; } }

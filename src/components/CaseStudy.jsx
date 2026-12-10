@@ -3,6 +3,9 @@ import { useEffect } from 'react'
 import { caseStudies, context } from '../data/caseStudies'
 import NotFound from './NotFound'
 import MetadataFlow from './MetadataFlow'
+import { Rounds, Delegation } from './InterviewDiagrams'
+
+const DIAGRAMS = { rounds: Rounds, delegation: Delegation }
 
 export default function CaseStudy() {
   const { slug } = useParams()
@@ -44,7 +47,10 @@ export default function CaseStudy() {
         <article className="post">
           {study.post.map((b, i) => {
             if (b.h) return <h2 key={i}>{b.h}</h2>
-            if (b.diagram) return <MetadataFlow key={i} />
+            if (b.diagram) {
+              const Diagram = DIAGRAMS[b.diagram] || MetadataFlow
+              return <Diagram key={i} />
+            }
             if (b.code) {
               return (
                 <div key={i}>

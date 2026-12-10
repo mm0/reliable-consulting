@@ -1,0 +1,21 @@
+// Blocks of the interview post, same format as cuelangPost.js.
+export const interviewPost = [
+  { p: "As technical leaders we are often asked to judge the ability of job applicants. I don't think the usual process does it well." },
+  { h: 'Where it failed me' },
+  { p: 'I once interviewed a candidate for a senior DevOps role. I was the last of several interviewers, and by the time they got to me they were tired and had little energy for the coding exercise. I came away unimpressed, while everyone else had given positive reviews.' },
+  { p: 'They were hired and became one of our strongest performers, with a strong work ethic and a real ability to work both independently and as part of a team. I had misjudged them, and I blame the process: long, many interviewers, and exercises that looked a lot like LeetCode.' },
+  { h: 'What I tried instead' },
+  { p: 'For another Senior DevOps Engineer role, the exercise was real work: run Jenkins locally in Docker, then take it as far as you can in configuring it and making it operational. We did it together.' },
+  { p: 'I said they could use AI once. They chose not to, and still showed their prowess.' },
+  { diagram: 'rounds' },
+  { h: 'What happened' },
+  { p: 'The call was booked for 30 minutes to an hour and ran up to two or three hours. The candidate was happy to keep going and praised the process during the interview. I could see they enjoyed the challenge and could work through it as part of a team.' },
+  { p: 'They joined, and showed the same on the job: a strong work ethic, and equally capable working alone or with others. They later praised the interview again.' },
+  { h: 'Why it works' },
+  { p: 'Hiring teams want to spend as few hours as possible. A larger investment in one real work session, from both sides, tells you more than another round of puzzles, and it could replace some of those rounds. It also lets both sides find out early whether the interest is real and whether they work well together.' },
+  { p: 'It asks more of the candidate in one sitting, so say so beforehand. And this is one hire, not a study. I would run it again.' },
+  { h: 'What I would add' },
+  { p: 'A way to see how well someone delegates. More of the work now means handing some tasks to AI, and sharing others so knowledge does not sit with one person. Both help the company and the team.' },
+  { p: 'In an exercise like this I would watch what a candidate hands off, how clearly they explain it, how they check what comes back, and whether someone else could pick up where they left off.' },
+  { diagram: 'delegation' },
+]
