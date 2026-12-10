@@ -14,6 +14,7 @@ export const interviewPost = [
   { h: 'Why it works' },
   { p: 'Hiring teams want to spend as few hours as possible. A larger investment in one real work session, from both sides, tells you more than another round of puzzles, and it could replace some of those rounds. It also lets both sides find out early whether the interest is real and whether they work well together.' },
   { p: 'It asks more of the candidate in one sitting, so say so beforehand. And this is one hire, not a study. I would run it again.' },
+  { p: 'I also find it much better than a take-home exercise. A take-home shows you a finished result, not how the person got there. You cannot see how they ask questions, handle being stuck or work with others, and it is hard to know how much of it was theirs. The candidate spends the hours alone and learns nothing about the team. In a live session, both sides invest the same time and both get something from it.' },
   { h: 'What I would add' },
   { p: 'A way to see how well someone delegates. More of the work now means handing some tasks to AI, and sharing others so knowledge does not sit with one person. Both help the company and the team.' },
   { p: 'In an exercise like this I would watch what a candidate hands off, how clearly they explain it, how they check what comes back, and whether someone else could pick up where they left off.' },
