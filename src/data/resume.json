@@ -90,8 +90,9 @@
           "text": "Led post-acquisition migration of legacy CI/CD systems to Allstate infrastructure. Rewrote shared pipeline libraries and standardized practices across the organization.",
           "compact": "Led post-acquisition migration of legacy CI/CD systems to Allstate infrastructure. Rewrote shared pipeline libraries."
         },
-        {"text": "Built a tool with the Copilot SDK that configures developer workstations with skills and agents from a maintained repository. Developed 5+ MCP servers integrating ticket tracking, GitHub, and Jenkins."},
-        {"text": "Built a tool with Apple Intelligence that analyzes Agility epics and stories to improve communication in architecture meetings."},
+        {"text": "Standardized developer AI setup with a Copilot SDK tool that installs skills and agents from a maintained repository."},
+        {"text": "Developed 5+ MCP servers integrating ticket tracking, GitHub, and Jenkins."},
+        {"text": "Created a tool using Apple Intelligence that analyzes Agility epics and stories to improve communication in architecture meetings."},
         {"text": "Added token optimization and usage statistics to control AI cost and measure adoption."}
       ]
     },
@@ -101,13 +102,19 @@
       "title": "Senior DevOps Engineer",
       "bullets": [
         {"text": "Designed GitOps deployment workflows and Infrastructure as Code standards, and drove adoption across the organization."},
+        {"text": "Built the CloudBees CI platform, managing jobs as code with Job DSL and Pipeline Template Catalogs."},
         {
-          "text": "Built the CloudBees CI platform and automation code, managing jobs as code with Job DSL and Pipeline Template Catalogs. Established release process and branching standards, and integrated artifact repositories and security scanning ahead of the cloud migration.",
-          "compact": "Built the CloudBees CI platform, managing jobs as code with Job DSL and Pipeline Template Catalogs. Established release process, branching standards, and security scanning."
+          "text": "Established release process and branching standards, and integrated artifact repositories and security scanning ahead of the cloud migration.",
+          "compact": "Established release process, branching standards, and security scanning."
         },
-        {"text": "Improved reliability, review, and consistency of Liquibase database deployments. Mentored teams and resolved critical infrastructure blockers.", "in": ["compact"]},
-        {"text": "Improved reliability, review, and consistency of Liquibase database schema deployments across environments.", "in": ["full"]},
-        {"text": "Mentored teams and resolved critical infrastructure blockers across software, platform, and release engineering.", "in": ["full"]}
+        {
+          "text": "Improved reliability, review, and consistency of Liquibase database schema deployments across environments.",
+          "compact": "Improved reliability, review, and consistency of Liquibase database deployments."
+        },
+        {
+          "text": "Mentored teams and resolved critical blockers across software, platform, and release engineering.",
+          "compact": "Mentored teams and resolved critical technical blockers."
+        }
       ]
     },
     {
@@ -116,12 +123,9 @@
       "title": "DevOps Consultant",
       "bullets": [
         {"text": "Delivered DevOps consulting for clients including Technologent, Farmers Insurance, and CloudOptimizer.io.", "in": ["full"]},
-        {
-          "text": "Designed and implemented CI/CD and configuration management for RedHat, IBM, and Oracle enterprise environments using Jenkins and Ansible.",
-          "compact": "Designed and implemented Jenkins CI/CD and Ansible configuration management for RedHat, IBM, and Oracle enterprise environments."
-        },
-        {"text": "Implemented Ansible Tower for Red Hat and IBM JBoss enterprise environments."},
-        {"text": "Implemented a custom Terraform provider in Go for Cherry Servers, a bare-metal hosting provider."},
+        {"text": "Automated CI/CD and configuration management for Red Hat, IBM, and Oracle enterprise environments using Jenkins and Ansible."},
+        {"text": "Rolled out Ansible Tower for Red Hat and IBM JBoss enterprise environments."},
+        {"text": "Rewrote and completed a Terraform provider in Go for Cherry Servers, a bare-metal hosting company."},
         {"text": "Architected serverless and containerized solutions using AWS Lambda, API Gateway, Node.js, Docker, and Kubernetes.", "in": ["full"]}
       ]
     },
@@ -131,8 +135,14 @@
       "title": "Lead DevOps Engineer",
       "bullets": [
         {"text": "Built and led the DevOps team, growing it to 6 engineers supporting 50+ developers. Owned a $1MM+ annual AWS budget."},
-        {"text": "Built CI/CD pipelines and infrastructure as code. Established monitoring and incident response, and engineered dynamic AWS environments.", "in": ["compact"]},
-        {"text": "Built CI/CD pipelines and cloud infrastructure as code from scratch; established monitoring and incident response with OpsGenie, Splunk, and CloudWatch; scaled infrastructure to support rapid company growth.", "in": ["full"]},
+        {
+          "text": "Created CI/CD pipelines and cloud infrastructure as code from scratch, and scaled infrastructure to support rapid company growth.",
+          "compact": "Created CI/CD pipelines, infrastructure as code, and dynamic AWS environments."
+        },
+        {
+          "text": "Established monitoring and incident response with OpsGenie, Splunk, and CloudWatch.",
+          "compact": "Established monitoring and incident response."
+        },
         {"text": "Engineered dynamic AWS QA, CI, and Staging environments, enabling rapid integration with minimal deployment risk.", "in": ["full"]},
         {"text": "Drove scalability with Auto Scaling and performance testing. Led the initial transition to microservices, evaluating Kubernetes in its early releases and providing a patch to Google that was merged upstream.", "in": ["full"]},
         {"text": "Migrated the full infrastructure from managed physical servers to AWS.", "in": ["full"]},
@@ -153,6 +163,7 @@
     },
     {
       "in": ["full"],
+      "break": "full",
       "dates": "2013 - 2014",
       "company": "Vinport Marketing - New York, NY",
       "title": "Full Stack Developer, Consultant",
@@ -175,7 +186,6 @@
     },
     {
       "in": ["full"],
-      "break": "full",
       "dates": "2010 - 2012",
       "company": "WonderMode.com - New York, NY",
       "title": "Lead Developer, Consultant",
