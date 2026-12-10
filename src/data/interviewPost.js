@@ -20,6 +20,8 @@ export const interviewPost = [
   { h: 'What I am really looking for' },
   { p: 'What matters is that the candidate shows the technical enthusiasm it takes to master the technologies they will use on the job.' },
   { p: 'Reviewing code alone limits what you can assess. It can let LeetCode experts through. And someone who does less well, but says they are still learning to code, as is common in DevOps, leaves you relying on their word instead of seeing who they are.' },
+  { h: 'Not a new idea' },
+  { p: 'In the old craft guilds, a trained worker became a master by producing a masterpiece for other masters to judge. Many kitchens still ask experienced chefs to work a trial shift. In both, nobody has to take your word for it. They watch the work.' },
   { h: 'A format you can reuse' },
   { p: 'Think of it as a simulated piece of work, or a small adventure you go on together. Mine was Jenkins, yours can be anything close to the real job. Pick a task with a clear start and no fixed finish line, so you can see how far someone gets. Work on it with them, say up front what help is allowed, including AI, and pay attention to how they get unstuck.' },
   { h: 'What I would add' },
