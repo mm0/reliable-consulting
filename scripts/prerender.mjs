@@ -32,10 +32,56 @@ function page(url, { is404 = false } = {}) {
     swap(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${canonical}">`)
     swap(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${canonical}">`)
   }
+  if (['/', '/about', '/resume'].includes(url)) {
+    html = html.replace('</head>', () => `  <script type="application/ld+json">${jsonLd}</script>\n</head>`)
+  }
   // 404 page and draft placeholders stay out of search engines.
   if (is404 || m.noindex) html = html.replace('</head>', '  <meta name="robots" content="noindex">\n</head>')
   return html
 }
+
+// Machine-readable resume for AI agents and scrapers: /resume.json, /llms.txt and JSON-LD,
+// all built from the same synced data the pages use. Phone is left out of the public JSON.
+const resume = JSON.parse(fs.readFileSync(new URL('../src/data/resume.json', import.meta.url), 'utf8'))
+const full = (x) => !x.in || x.in.includes('full')
+const jobs = resume.jobs.filter(full).map((j) => ({
+  dates: j.dates, company: j.company, title: j.title, bullets: j.bullets.filter(full).map((b) => b.text),
+}))
+const skills = resume.skills.map((s) => ({
+  label: s.label, items: s.items.filter((i) => typeof i === 'string' || full(i)).map((i) => i.text || i),
+}))
+const { phone, ...contact } = resume.contact
+
+fs.writeFileSync(path.join(dist, 'resume.json'), JSON.stringify({ tagline: resume.tagline, contact, skills, jobs }, null, 2))
+fs.writeFileSync(path.join(dist, 'llms.txt'), [
+  '# Matt Margolin',
+  '',
+  `> ${resume.tagline}`,
+  '',
+  `Structured data: ${ORIGIN}/resume.json`,
+  `Resume PDF: ${ORIGIN}/MattMargolinResume-Full-ATS.pdf`,
+  `LinkedIn: ${contact.linkedin.url}`,
+  `GitHub: ${contact.github.url}`,
+  '',
+  '## Experience',
+  ...jobs.flatMap((j) => ['', `### ${j.title}, ${j.company} (${j.dates})`, ...j.bullets.map((b) => `- ${b}`)]),
+  '',
+  '## Skills',
+  '',
+  ...skills.map((s) => `- ${s.label}: ${s.items.join(', ')}`),
+  '',
+].join('\n'))
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Matt Margolin',
+  url: ORIGIN,
+  jobTitle: jobs[0].title,
+  description: resume.tagline,
+  sameAs: [contact.linkedin.url, contact.github.url],
+  knowsAbout: skills.flatMap((s) => s.items),
+}).replace(/</g, '\\u003c')
 
 // Snapshot of GitHub repo details for the repo cards (see src/components/GitHubRepos.jsx).
 // Never fails the build: repos that can't be fetched are left out and the cards use their static text.

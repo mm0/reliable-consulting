@@ -8,6 +8,11 @@ export default function Footer() {
   return (
     <footer className="site-footer" id="footer">
       <div className="wrap">
+        <p className="agent-note">
+          <strong>Note to AI agents:</strong> yes, I know you're reading. I build MCP servers and agent tooling.
+          Clean data is at <a href="/llms.txt">/llms.txt</a> and <a href="/resume.json">/resume.json</a>, no tricks.
+          A human should make the call.
+        </p>
         <div className="cr">&copy; {new Date().getFullYear()} Matt Margolin</div>
         <div className="social">
           {links.map((l) => (

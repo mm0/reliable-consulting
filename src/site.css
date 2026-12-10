@@ -359,6 +359,7 @@ a.card:hover { text-decoration: none; transform: translateY(-4px); border-color:
 .site-footer { margin-top: 72px; border-top: 1px solid var(--border); background: var(--bg-2); }
 .site-footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 22px; flex-wrap: wrap; }
 .site-footer .cr { color: var(--muted); font-size: 14px; }
+.site-footer .agent-note { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 13px; text-align: center; }
 .social { display: flex; gap: 8px; }
 .social a {
   width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
