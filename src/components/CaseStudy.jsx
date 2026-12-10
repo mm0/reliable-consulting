@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useEffect } from 'react'
 import { caseStudies, context } from '../data/caseStudies'
 import NotFound from './NotFound'
+import MetadataFlow from './MetadataFlow'
 
 export default function CaseStudy() {
   const { slug } = useParams()
@@ -30,6 +31,31 @@ export default function CaseStudy() {
           </div>
           <Link to="/schedule" className="btn btn-primary">Book a consultation</Link>
         </div>
+      </div>
+    )
+  }
+
+  if (study.post) {
+    return (
+      <div className="page wrap">
+        <Link className="back" to="/results">← All case studies</Link>
+        <div className="cs-context">Post</div>
+        <h1 className="page-title" style={{ marginTop: 4 }}>{study.title}</h1>
+        <article className="post">
+          {study.post.map((b, i) => {
+            if (b.h) return <h2 key={i}>{b.h}</h2>
+            if (b.diagram) return <MetadataFlow key={i} />
+            if (b.code) {
+              return (
+                <div key={i}>
+                  {b.file && <div className="post-file">{b.file}</div>}
+                  <pre><code>{b.code}</code></pre>
+                </div>
+              )
+            }
+            return <p key={i}>{b.p}</p>
+          })}
+        </article>
       </div>
     )
   }
@@ -74,10 +100,12 @@ export default function CaseStudy() {
       <div className="grid">
         {others.map(o => (
           <Link key={o.slug} to={`/results/${o.slug}`} className="card">
-            {o.draft ? <span className="soon-tag">Coming soon</span> : <div className="stat-value grad">{o.metric}</div>}
+            {o.draft || o.post
+              ? <span className="soon-tag">{o.draft ? 'Coming soon' : 'Post'}</span>
+              : <div className="stat-value grad">{o.metric}</div>}
             <h3 className="card-title">{o.title}</h3>
-            <p>{o.draft ? o.summary : o.metricLabel}</p>
-            <span className="card-link">{o.draft ? 'Preview' : 'Read case study'} →</span>
+            <p>{o.draft || o.post ? o.summary : o.metricLabel}</p>
+            <span className="card-link">{o.draft ? 'Preview' : o.post ? 'Read post' : 'Read case study'} →</span>
           </Link>
         ))}
       </div>

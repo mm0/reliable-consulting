@@ -8,12 +8,12 @@ function StudyCard({ study, index }) {
   return (
     <Link ref={ref} to={`/results/${study.slug}`} className="card reveal"
           style={{ transitionDelay: `${(index % 3) * 70}ms` }}>
-      {study.draft
-        ? <span className="soon-tag">Coming soon</span>
+      {study.draft || study.post
+        ? <span className="soon-tag">{study.draft ? 'Coming soon' : 'Post'}</span>
         : <div className="stat-value grad">{study.metric}</div>}
       <h3 className="card-title">{study.title}</h3>
-      <p>{study.draft ? study.summary : study.metricLabel}</p>
-      <span className="card-link">{study.draft ? 'Preview' : 'Read case study'} →</span>
+      <p>{study.draft || study.post ? study.summary : study.metricLabel}</p>
+      <span className="card-link">{study.draft ? 'Preview' : study.post ? 'Read post' : 'Read case study'} →</span>
     </Link>
   )
 }

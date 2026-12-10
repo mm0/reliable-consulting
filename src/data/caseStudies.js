@@ -1,6 +1,9 @@
 // Case studies. Every fact here comes from the Allstate Protection Plans role on the resume
 // (src/data/resume.json). Add detail (timeline, team, constraints) only when it is true.
-export const context = 'Allstate Protection Plans · Tech Lead, DevOps Engineering'
+import { cuelangPost } from './cuelangPost'
+
+// A `post` entry is a written article (blocks) instead of a metric case study.
+export const context ='Allstate Protection Plans · Tech Lead, DevOps Engineering'
 
 // `draft: true` entries are placeholders for posts still being written: no metric or details,
 // shown as "Coming soon", and kept out of search engines and the sitemap.
@@ -10,12 +13,6 @@ export const caseStudies = [
     title: 'Re-inventing the Tech Interview',
     draft: true,
     summary: 'A write-up on rethinking how engineers are interviewed. Coming soon.',
-  },
-  {
-    slug: 'cuelang-metadata-source-of-truth',
-    title: 'Utilizing CueLang as the metadata source of truth',
-    draft: true,
-    summary: 'A write-up on using CueLang as the source of truth for deployment metadata. Coming soon.',
   },
   {
     slug: 'aws-cost',
@@ -67,5 +64,11 @@ export const caseStudies = [
       'Reduced recovery time to 1 hour.',
     ],
     tools: ['Jenkins', 'Automation', 'Disaster recovery'],
+  },
+  {
+    slug: 'cuelang-metadata-source-of-truth',
+    title: 'Utilizing CueLang as the metadata source of truth',
+    summary: 'How one validated CUE model feeds JSON and generated clients to CI and applications.',
+    post: cuelangPost,
   },
 ]

@@ -732,3 +732,18 @@ a.stat-link:hover .stat-more, a.stat-link:focus-visible .stat-more { transform: 
 .cs-list li { color: var(--text); }
 .cs-cta { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 48px; padding: 24px 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .cs-cta p { margin: 4px 0 0; color: var(--muted); }
+
+/* Posts */
+.post { max-width: 72ch; margin-top: 24px; }
+.post h2 { margin: 36px 0 12px; font-size: 24px; }
+.post pre { overflow-x: auto; padding: 16px 18px; margin: 0 0 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font-size: 13px; line-height: 1.55; }
+.post pre code { background: none; padding: 0; color: inherit; white-space: pre; }
+.post-file { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+.flow { margin: 20px 0 28px; text-align: center; }
+.flow-node { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 10px 14px; }
+.flow-node.strong { border-color: var(--accent); }
+.flow-node small { display: block; color: var(--muted); }
+.flow-arrow { color: var(--muted); font-size: 13px; padding: 8px 0; }
+.flow-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.flow figcaption { color: var(--muted); font-size: 13px; margin-top: 12px; }
+@media (max-width: 560px) { .flow-split { grid-template-columns: 1fr; } }
