@@ -1,10 +1,10 @@
 // Blocks of the CueLang post: { h } heading, { p } paragraph, { code, file? } code sample,
 // { diagram } the metadata flow picture.
 export const cuelangPost = [
-  { p: 'Every service carries facts about itself: how it builds, what it needs to run, which databases and topics it touches, how it differs between environments. Ours had spread across a central YAML repo, pipeline files, plugins and separate config repos. Many tools read that data, each in its own way. Changing one field meant working out who else depended on it, and some settings were added by code, so the files did not tell you what would actually run.' },
+  { p: 'Every application carries facts about itself: how it builds, what it needs to run, which databases and topics it touches, how it differs between environments. Ours had spread across a central YAML repo, pipeline files, plugins and separate config repos. Many tools read that data, each in its own way. Changing one field meant working out who else depended on it, and some settings were added by code, so the files did not tell you what would actually run.' },
   { h: 'Why CUE' },
   { p: 'YAML holds data but has no opinion about it. A typo in a key or a port written as a string is found by whatever breaks first. In CUE the types, the rules and the values are the same language, so validation comes built in.' },
-  { p: "Definitions also build on each other, so a shared shape is written once and extended per service. And a value can't be silently overridden. If two files disagree, you get an error. Only fields marked as defaults can change." },
+  { p: "Definitions also build on each other, so a shared shape is written once and extended per application. And a value can't be silently overridden. If two files disagree, you get an error. Only fields marked as defaults can change." },
   {
     file: 'schema.cue',
     code: `package metadata
@@ -15,7 +15,7 @@ export const cuelangPost = [
   name: string
 }
 
-#Service: {
+#Application: {
   name:    string
   port:    int & >=1024 & <=65535
   maxHeap: string | *"1g"
@@ -23,18 +23,51 @@ export const cuelangPost = [
 }`,
   },
   {
-    file: 'services.cue',
+    file: 'applications.cue',
     code: `package metadata
 
-services: [string]: #Service
+applications: [string]: #Application
 
-services: billing: {
+applications: billing: {
   name:    "billing"
   port:    8443
   maxHeap: "4g"
   repo: {org: "example-org", name: "billing"}
+}
+
+applications: support: {
+  name: "support"
+  port: 8444
+  repo: {org: "example-org", name: "support-portal"}
 }`,
   },
+  { h: 'Grouping applications' },
+  { p: 'The same files can describe how applications relate to each other, such as which business unit owns them. The constraint below only allows applications that exist, so a typo or a retired name fails validation.' },
+  {
+    file: 'groups.cue',
+    code: `package metadata
+
+// only applications that exist can be listed
+#AppName: or([for name, _ in applications {name}])
+
+businessUnits: [string]: applications: [...#AppName]
+
+businessUnits: {
+  finance: applications: ["billing"]
+  service: applications: ["support"]
+}
+
+businessUnitList: [for name, _ in businessUnits {name}]`,
+  },
+  { p: 'The list of business units is derived, never typed twice. Because it is all structured output, it can be served over REST as easily as it is read by a script.' },
+  {
+    code: `cue export ./... -e businessUnitList --out json
+# ["finance", "service"]
+
+# the same list, from a read-only endpoint serving the export
+curl https://metadata.example.com/business-units`,
+  },
+  { p: 'Business units are only one example. The pattern extends to ownership, environments, dependencies, alerting, access rules, or whatever data structure your tools need. Define its shape once, validate it, and export it.' },
   { h: 'How it fits together' },
   { diagram: true },
   { p: 'CUE validates the model and exports JSON. Everything from our Jenkins shared library to Java and Python applications reads it programmatically, so they all stay in sync.' },
@@ -51,11 +84,11 @@ openapi-generator-cli generate -i openapi.json -g python -o clients/python`,
   },
   { p: 'The export is a plain JSON tree, so you can also pipe it into jq to build paths and reshape the data however a script needs.' },
   {
-    code: `# repository coordinates for every service
+    code: `# repository coordinates for every application
 cue export ./... --out json |
-  jq -r '.services[].repo | "\\(.host)/\\(.org)/\\(.name)"'
+  jq -r '.applications[].repo | "\\(.host)/\\(.org)/\\(.name)"'
 
-# every value as a slash path, e.g. services/billing/port=8443
+# every value as a slash path, e.g. applications/billing/port=8443
 cue export ./... --out json |
   jq -r 'paths(scalars) as $p | "\\($p | join("/"))=\\(getpath($p))"'`,
   },
