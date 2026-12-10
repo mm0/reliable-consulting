@@ -24,4 +24,6 @@ echo "Deploying to gh-pages..."
 sha=$(git subtree split --prefix dist)
 git push -f origin "$sha:refs/heads/gh-pages"
 
+sh scripts/indexnow.sh
+
 echo "Done! Site deployed to https://www.reliable.consulting/"
