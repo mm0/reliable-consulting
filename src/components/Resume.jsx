@@ -65,6 +65,9 @@ if (moreSkills.length > 0) skillGroups.push({ label: 'More', items: moreSkills }
 
 const { contact } = resume
 
+// An entry's "site" block overrides its resume text on this page (full school name, months, minor).
+const education = (resume.education || []).filter(wanted).map((e) => ({ ...e, ...e.site }))
+
 export default function Resume() {
   useEffect(() => {
     window.scrollTo({ top: 0 })
@@ -135,17 +138,20 @@ export default function Resume() {
 
       <section className="resume-section">
         <h2>Education</h2>
-        <div className="job">
-          <div className="job-meta">
-            <div>August 2006 - May 2010</div>
-            <div>New York, NY</div>
+        {education.map((e) => (
+          <div key={e.degree} className="job">
+            <div className="job-meta">
+              <div>{e.dates}</div>
+              {e.location && <div>{e.location}</div>}
+            </div>
+            <div>
+              <div className="job-company">{e.school}</div>
+              <div className="job-title">{e.degree}</div>
+              {e.note && <div className="job-meta">{e.note}</div>}
+              {e.url && <a href={e.url} target="_blank" rel="noreferrer">Verify credential</a>}
+            </div>
           </div>
-          <div>
-            <div className="job-company">New York University, College of Arts and Science</div>
-            <div className="job-title">BA Economics and Computer Science</div>
-            <div className="job-meta">Mathematics Minor</div>
-          </div>
-        </div>
+        ))}
       </section>
     </div>
   )

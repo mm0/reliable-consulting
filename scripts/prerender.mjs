@@ -51,8 +51,9 @@ const skills = resume.skills.map((s) => ({
   label: s.label, items: s.items.filter((i) => typeof i === 'string' || full(i)).map((i) => i.text || i),
 }))
 const { phone, ...contact } = resume.contact
+const education = (resume.education || []).filter(full).map(({ dates, school, degree, url }) => ({ dates, school, degree, url }))
 
-fs.writeFileSync(path.join(dist, 'resume.json'), JSON.stringify({ tagline: resume.tagline, contact, skills, jobs }, null, 2))
+fs.writeFileSync(path.join(dist, 'resume.json'), JSON.stringify({ tagline: resume.tagline, contact, skills, jobs, education }, null, 2))
 fs.writeFileSync(path.join(dist, 'llms.txt'), [
   '# Matt Margolin',
   '',
@@ -65,6 +66,10 @@ fs.writeFileSync(path.join(dist, 'llms.txt'), [
   '',
   '## Experience',
   ...jobs.flatMap((j) => ['', `### ${j.title}, ${j.company} (${j.dates})`, ...j.bullets.map((b) => `- ${b}`)]),
+  '',
+  '## Education',
+  '',
+  ...education.map((e) => `- ${e.degree}, ${e.school} (${e.dates})${e.url ? ` ${e.url}` : ''}`),
   '',
   '## Skills',
   '',
