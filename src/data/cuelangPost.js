@@ -70,7 +70,7 @@ curl https://metadata.example.com/business-units`,
   { p: 'Business units are only one example. The pattern extends to ownership, environments, dependencies, alerting, access rules, or whatever data structure your tools need. Define its shape once, validate it, and export it.' },
   { h: 'How it fits together' },
   { diagram: true },
-  { p: 'CUE validates the model and exports JSON. Everything from our Jenkins shared library to Java and Python applications reads it programmatically, so they all stay in sync.' },
+  { p: 'CUE validates the model and exports JSON. Everything from our Jenkins shared library to Java and Python applications reads it through generated clients, so they all stay in sync.' },
   { p: 'For typed access we export the schema as OpenAPI and feed it to OpenAPI Generator, which creates the clients and models in each language we need, Groovy included. When the schema changes, we regenerate, and every consumer gets the new fields.' },
   {
     code: `cue vet ./...

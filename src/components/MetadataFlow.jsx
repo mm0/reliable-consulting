@@ -21,8 +21,6 @@ export default function MetadataFlow() {
         <div className="flow-col">
           <Arrow label="cue export" />
           <Node title="JSON" sub="the values" />
-          <Arrow label="read by" />
-          <Node title="Jenkins shared library, Java and Python apps" />
         </div>
         <div className="flow-col">
           <Arrow label="cue def" />
@@ -31,7 +29,9 @@ export default function MetadataFlow() {
           <Node title="Typed clients and models" sub="Groovy, Java, Python" />
         </div>
       </div>
-      <figcaption>One model is validated once, then feeds both the data and the code that reads it.</figcaption>
+      <Arrow label="clients read the JSON" />
+      <Node title="Jenkins shared library, Java and Python apps" sub="use the generated clients" />
+      <figcaption>One model is validated once, then produces both the data and the clients that read it.</figcaption>
     </figure>
   )
 }
