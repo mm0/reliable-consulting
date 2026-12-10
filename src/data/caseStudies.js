@@ -15,6 +15,12 @@ export const caseStudies = [
     summary: 'A write-up on rethinking how engineers are interviewed. Coming soon.',
   },
   {
+    slug: 'tech-strategy',
+    title: 'Tech Strategy',
+    draft: true,
+    summary: 'A write-up on tech strategy. Coming soon.',
+  },
+  {
     slug: 'aws-cost',
     title: 'Cutting AWS spend 40%',
     metric: '$500K+ → $300K',

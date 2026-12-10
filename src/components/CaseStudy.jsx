@@ -26,7 +26,7 @@ export default function CaseStudy() {
         <p className="cs-summary">This post is in progress. Check back soon.</p>
         <div className="cs-cta">
           <div>
-            <strong>Want to talk about hiring or interviewing now?</strong>
+            <strong>Want to talk about this now?</strong>
             <p>Book a call and we'll talk it through.</p>
           </div>
           <Link to="/schedule" className="btn btn-primary">Book a consultation</Link>
