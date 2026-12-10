@@ -9,6 +9,26 @@
     "linkedin": {"text": "linkedin.com/in/mattmarg", "url": "https://www.linkedin.com/in/mattmarg"}
   },
   "tagline": "Tech Lead with 15+ years building CI/CD platforms and cloud infrastructure.",
+  "education": [
+    {
+      "dates": "2026",
+      "school": "Cornell University",
+      "degree": "Applied Machine Learning and AI Certificate",
+      "url": "https://mycredentials.ecornell.cornell.edu/credential/RgPRDXcJWl"
+    },
+    {
+      "dates": "2006 - 2010",
+      "school": "New York University",
+      "degree": "BA in Computer Science & Economics",
+      "site": {
+        "dates": "August 2006 - May 2010",
+        "school": "New York University, College of Arts and Science",
+        "degree": "BA Economics and Computer Science",
+        "location": "New York, NY",
+        "note": "Mathematics Minor"
+      }
+    }
+  ],
   "skills": [
     {
       "label": "Cloud & Infrastructure",
@@ -51,7 +71,7 @@
     },
     {
       "label": "AI & Agentic Systems",
-      "items": ["LLM Infrastructure", "Copilot SDK", "MCP Servers", "Agentic Workflows", "Token Cost Optimization", "AI Usage Analytics"]
+      "items": ["LLM Infrastructure", "Machine Learning","Copilot SDK", "MCP Servers", "Agentic Workflows", "Token Cost Optimization", "AI Usage Analytics"]
     }
   ],
   "site_keywords": [
