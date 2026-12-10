@@ -20,7 +20,8 @@ git add dist/
 git commit -m "Deploy: update build" || true  # Allow commit to fail if no changes
 
 echo "Deploying to gh-pages..."
-git push origin --delete gh-pages 2>/dev/null || true
-git subtree push --prefix dist origin gh-pages
+# never delete gh-pages: GitHub turns Pages off with it
+sha=$(git subtree split --prefix dist)
+git push -f origin "$sha:refs/heads/gh-pages"
 
 echo "Done! Site deployed to https://www.reliable.consulting/"
