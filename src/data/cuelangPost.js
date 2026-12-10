@@ -49,6 +49,16 @@ openapi-generator-cli generate -i openapi.json -g groovy -o clients/groovy
 openapi-generator-cli generate -i openapi.json -g java -o clients/java
 openapi-generator-cli generate -i openapi.json -g python -o clients/python`,
   },
+  { p: 'The export is a plain JSON tree, so you can also pipe it into jq to build paths and reshape the data however a script needs.' },
+  {
+    code: `# repository coordinates for every service
+cue export ./... --out json |
+  jq -r '.services[].repo | "\\(.host)/\\(.org)/\\(.name)"'
+
+# every value as a slash path, e.g. services/billing/port=8443
+cue export ./... --out json |
+  jq -r 'paths(scalars) as $p | "\\($p | join("/"))=\\(getpath($p))"'`,
+  },
   { h: 'Was it worth it?' },
   { p: 'Yes. We quickly had up-to-date clients for the applications that use the metadata. Repository coordinates and everything else lived in one place, which made moving repositories much easier. We could keep shipping no matter where the code was hosted.' },
   { p: 'The main cost was the learning curve, and it paid off once the usefulness started to show. We also needed no proprietary product to manage metadata. It is just files in Git, so it gets the same GitOps and configuration-as-code treatment as everything else: versioned, reviewed and traceable.' },
