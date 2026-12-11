@@ -6,7 +6,7 @@ export const strategyPost = [
   { p: 'Those homegrown solutions are an accomplishment, often built before a standard answer existed. Once they stop changing, fragility and complexity grow, people prefer control over trust, and silos form. These are patterns I have seen, what I would try, and what I still do not know.' },
 
   { h: 'Keep it at a simmer' },
-  { p: 'Just enough steam to keep things moving without reaching a boiling point. SIMMER is also where I would want to end up.' },
+  { p: 'Just enough steam to keep things moving without reaching a boiling point. SIMMER also spells out where I would want to end up.' },
   { diagram: 'simmer' },
 
   { h: 'What gets in the way' },
@@ -34,14 +34,14 @@ export const strategyPost = [
   { p: 'Release pain is often treated by limiting release branches. The causes tend to be elsewhere: coupled services, global configuration, no versioned contracts and not enough automated testing. Automation cannot replace people wanting to understand the process.' },
 
   { h: 'What I would try' },
-  { p: 'I would start with one list of critical tech debt that shows what each item affects, what it unlocks and what can run in parallel. Then:' },
+  { p: 'I would start with one list of critical tech debt that shows what each item affects, what it unlocks and what can run in parallel.' },
   {
     list: [
-      ['First,', 'collect the items and connect the related ones.'],
-      ['Then', 'group and order them.'],
-      ['Start', 'with easy wins that need no big design. They build morale and trust.'],
-      ['Hand', 'designs and spikes to the teams.'],
-      ['Finally', 'take on the highest impact items and what they depend on, aiming for less configuration and less lock-in.'],
+      ['Collect.', 'List the items and connect the related ones.'],
+      ['Organize.', 'Bundle related items into sets and put the sets in order.'],
+      ['Start easy.', 'Pick wins that need no big design. They build morale and trust.'],
+      ['Delegate.', 'Hand designs and spikes to the teams.'],
+      ['Go big.', 'Take on the highest impact items and what they depend on, aiming for less configuration and less lock-in.'],
     ],
   },
   { diagram: 'pdca' },

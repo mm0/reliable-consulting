@@ -17,7 +17,7 @@ export const interviewPost = [
   { h: 'Why it works' },
   { p: 'Hiring teams want to spend as few hours as possible. But you also want to see that your time will pay off, and sometimes the only way to see it is to put in more of it at the start. A larger investment in one real work session, from both sides, tells you more than another round of puzzles, and it could replace some of those rounds.' },
   { h: 'The social contract, early' },
-  { p: 'This part matters to me. Usually the social contract is held back until late in the process: the point where both sides can show and judge genuine interest in what the position asks for, and whether the two of them work well together. A real work session starts it on day one. The candidate sees what the work and the team are like, we see how they take to it, and both are choosing with their eyes open.' },
+  { p: 'This part matters to me. Usually the social contract comes late in the process. That is when both sides finally show real interest in the work and find out whether they work well together. A real work session starts it on day one. The candidate sees what the work and the team are like, we see how they take to it, and both are choosing with their eyes open.' },
   { h: 'What I am really looking for' },
   { p: 'What matters is that the candidate shows the technical enthusiasm it takes to master the technologies they will use on the job.' },
   { p: 'Reviewing code alone limits what you can assess. It can let LeetCode experts through. I have real sympathy for someone who wants to learn the coding side on the job, which is common in DevOps. A code review is just not the right way to find out whether they will. It leaves you relying on their word, when what you need is to watch them learn.' },
