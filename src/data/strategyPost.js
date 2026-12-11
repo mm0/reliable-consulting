@@ -65,4 +65,8 @@ export const strategyPost = [
 
   { h: 'What I still do not know' },
   { p: 'How to fix the culture part. Tooling I can change. Shared values take people above and below me.' },
+
+  { h: 'Finishing' },
+  { p: 'Of everything above, finishing is the one closest to how I try to live. I would rather stay with a job through to completion than leave it nearly done. On a hike or a climb, the top is not the place to slow down. The last stretch is part of the climb, and so is the way back down.' },
+  { p: 'Work is the same. Do not leave the last bit undone, push back when priorities churn, and when you get there, plan the next one.' },
 ]
