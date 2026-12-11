@@ -2,7 +2,7 @@
 // [bold lead, text] pairs.
 export const strategyPost = [
   { p: "Why can't we ever build something that just makes sense?" },
-  { p: 'Most engineers have asked it. Usually the people who built the system would ask it too. The custom tooling that got a company here is often what slows it down next. Nobody did anything wrong. It just stopped being allowed to change.' },
+  { p: 'Most seasoned engineers have asked it. Usually the people who built the system would ask it too. The custom tooling that got a company here is often what slows it down next. Nobody did anything wrong. It just stopped being allowed to change.' },
   { p: 'Those homegrown solutions are an accomplishment, often built before a standard answer existed. Once they stop changing, fragility and complexity grow, people prefer control over trust, and silos form. These are patterns I have seen, how I would go about it, and what I still do not know.' },
 
   { h: 'Keep it at a simmer' },
