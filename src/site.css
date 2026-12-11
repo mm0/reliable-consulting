@@ -747,6 +747,10 @@ a.stat-link:hover .stat-more, a.stat-link:focus-visible .stat-more { transform: 
 .flow-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 .flow figcaption { color: var(--muted); font-size: 13px; margin-top: 12px; }
 .post li { margin-bottom: 8px; }
+.sign { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 16px; font-size: 13px; color: var(--muted); }
+.sign-box { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 4px 10px; color: var(--text); }
+.sign-box.bad { border-color: #d9463b; }
+.sign-box.good { border-color: #2fa86b; }
 .simmer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .simmer-letter { color: var(--accent); font-weight: 800; font-size: 22px; }
 .pdca { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 320px; margin: 0 auto; }

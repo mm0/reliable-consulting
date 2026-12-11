@@ -4,7 +4,7 @@ import { caseStudies, context } from '../data/caseStudies'
 import NotFound from './NotFound'
 import MetadataFlow from './MetadataFlow'
 import { Rounds, Delegation } from './InterviewDiagrams'
-import { Simmer, Pdca } from './StrategyDiagrams'
+import { Simmer, Pdca, SignFlow } from './StrategyDiagrams'
 import { NoYes, Calendar, Energy } from './InterviewMemes'
 
 const DIAGRAMS = { rounds: Rounds, delegation: Delegation, simmer: Simmer, pdca: Pdca, noYes: NoYes, calendar: Calendar, energy: Energy }
@@ -64,7 +64,7 @@ export default function CaseStudy() {
             if (b.list) {
               return (
                 <ul key={i}>
-                  {b.list.map(([lead, text]) => <li key={lead}><strong>{lead}</strong> {text}</li>)}
+                  {b.list.map(([lead, text]) => <li key={lead}><strong>{lead}</strong> {text}<SignFlow lead={lead} /></li>)}
                 </ul>
               )
             }
