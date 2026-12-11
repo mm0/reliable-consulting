@@ -107,6 +107,6 @@ cue export ./... --out json |
   jq -r 'paths(scalars) as $p | "\\($p | join("/"))=\\(getpath($p))"'`,
   },
   { h: 'Was it worth it?' },
-  { p: 'Yes. We quickly had up-to-date clients for the applications that use the metadata. Repository coordinates and everything else lived in one place, which made moving repositories much easier. We could keep shipping no matter where the code was hosted.' },
+  { p: 'Yes. We quickly had up-to-date clients for the applications that use the metadata. Repository coordinates and everything else lived in one place, which made moving repositories much easier. We could keep shipping no matter where the code was hosted. I designed it, and it was implemented organization-wide.' },
   { p: 'The main cost was the learning curve, and it paid off once the usefulness started to show. We also needed no proprietary product to manage metadata. It is just files in Git, so it gets the same GitOps and configuration-as-code treatment as everything else: versioned, reviewed and traceable.' },
 ]
