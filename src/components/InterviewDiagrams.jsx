@@ -19,6 +19,7 @@ export function Rounds() {
           </div>
         ))}
       </div>
+      <figcaption>The bars show candidate energy.</figcaption>
       <div className="flow-title">With a work session</div>
       <div className="flow-split">
         <div className="flow-node">Earlier rounds</div>
@@ -27,7 +28,6 @@ export function Rounds() {
           <small>natural length, both still keen</small>
         </div>
       </div>
-      <figcaption>The bars show candidate energy.</figcaption>
     </figure>
   )
 }
