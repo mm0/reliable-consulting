@@ -108,5 +108,6 @@ cue export ./... --out json |
   },
   { h: 'Was it worth it?' },
   { p: 'Yes. We quickly had up-to-date clients for the applications that use the metadata. Repository coordinates and everything else lived in one place, which made moving repositories much easier. We could keep shipping no matter where the code was hosted. I designed it, and it was implemented organization-wide.' },
+  { p: 'The metadata also made a lot of other work easier, including multiple migrations such as GitHub and our platform move from on-prem to AWS. It was like a prerequisite step for other large projects, if not all.' },
   { p: 'The main cost was the learning curve, and it paid off once the usefulness started to show. We also needed no proprietary product to manage metadata. It is just files in Git, so it gets the same GitOps and configuration-as-code treatment as everything else: versioned, reviewed and traceable.' },
 ]
