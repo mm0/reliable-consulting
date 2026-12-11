@@ -4,7 +4,7 @@ const SIMMER = [
   ['I', 'teration', 'Improvement never finishes'],
   ['M', 'odernization', 'Proven tools, old choices revisited'],
   ['M', 'odularity', 'Split problems and teams, not just code'],
-  ['E', 'ntropy', 'Direct disorder, let teams self-guide'],
+  ['E', 'ntropy', 'Point disorder somewhere, let teams self-guide'],
   ['R', 'esponsibility', 'Name bottlenecks, own what you ship'],
 ]
 
