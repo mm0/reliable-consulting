@@ -5,8 +5,9 @@ import NotFound from './NotFound'
 import MetadataFlow from './MetadataFlow'
 import { Rounds, Delegation } from './InterviewDiagrams'
 import { Simmer, Pdca } from './StrategyDiagrams'
+import { NoYes, Calendar, Energy } from './InterviewMemes'
 
-const DIAGRAMS = { rounds: Rounds, delegation: Delegation, simmer: Simmer, pdca: Pdca }
+const DIAGRAMS = { rounds: Rounds, delegation: Delegation, simmer: Simmer, pdca: Pdca, noYes: NoYes, calendar: Calendar, energy: Energy }
 
 export default function CaseStudy() {
   const { slug } = useParams()

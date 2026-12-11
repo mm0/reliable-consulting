@@ -751,7 +751,12 @@ a.stat-link:hover .stat-more, a.stat-link:focus-visible .stat-more { transform: 
 .simmer-letter { color: var(--accent); font-weight: 800; font-size: 22px; }
 .pdca { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 320px; margin: 0 auto; }
 @media (max-width: 560px) { .simmer { grid-template-columns: 1fr 1fr; } }
-.flow-title {color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; margin: 14px 0 8px; }
+.meme { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0 28px; }
+.meme-panel { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); }
+.meme-panel text { fill: currentColor; font-size: 18px; font-weight: 700; }
+.meme-panel text.small { fill: var(--muted); font-size: 13px; font-weight: 400; }
+@media (max-width: 560px) { .meme { grid-template-columns: 1fr; } }
+.flow-title { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; margin: 14px 0 8px; }
 .rounds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .energy { height: 8px; margin: 8px 0 4px; background: var(--border); border-radius: 4px; }
 .energy span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }

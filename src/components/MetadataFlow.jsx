@@ -15,7 +15,7 @@ const Arrow = ({ label }) => (
 export default function MetadataFlow() {
   return (
     <figure className="flow">
-      <Node strong title="CUE model in Git" sub="schema.cue + services.cue" />
+      <Node strong title="CUE model in Git" sub="schema.cue, applications.cue, groups.cue" />
       <Arrow label="cue vet" />
       <div className="flow-split">
         <div className="flow-col">
