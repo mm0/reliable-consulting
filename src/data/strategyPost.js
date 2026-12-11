@@ -20,7 +20,7 @@ export const strategyPost = [
       ['Coupled services.', 'A service that reaches into two databases is usually missing a service. One datasource per service simplifies configuration and opens the door to short-lived, automatically issued credentials.'],
       ['A secrets store full of non-secrets.', 'Usernames and hostnames belong in application configuration. The same value copied many times usually means nobody has had time to use the reuse features already there.'],
       ['Everything central.', 'When every team’s settings live in one shared repo or one huge YAML file with no validation, every change is a risk. Applications can own their configuration through templates.'],
-      ['Manual changes.', 'Anything set by hand is worth capturing as code, with something to stop it happening again.'],
+      ['Manual changes.', 'A setting changed by hand in a console is easy to lose and hard to explain later. Move it into code, then limit hand edits or check for drift so the code stays true.'],
       ['Mixed metadata.', 'Where an app runs, how it runs and what it is are different things. I split metadata into automation, runtime, deployment and application, and version each where it belongs.'],
       ['Pets, not cattle.', 'Templates built around environment names make every move harder. Passing explicit values is easier.'],
       ['Profiles named after environments.', 'Naming them for what they do, such as a small connection pool or a message consumer, lets you compose them at deploy time. Overrides are temporary fixes.'],
