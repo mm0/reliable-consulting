@@ -59,31 +59,34 @@ businessUnits: {
 
 businessUnitList: [for name, _ in businessUnits {name}]`,
   },
-  { p: 'The list of business units is derived, never typed twice. Because it is all structured output, it can be served over REST as easily as it is read by a script.' },
+  { p: 'The list of business units is derived, never typed twice. Because it is all structured output, commit the export and it can be read over the GitHub API as easily as by a local script.' },
   {
-    code: `cue export ./... -e businessUnitList --out json
+    code: `cue export ./... -e businessUnitList --out json > business-units.json
 # ["finance", "service"]
 
-# the same list, from a read-only endpoint serving the export
-curl https://metadata.example.com/business-units`,
+# once committed, the same list through the GitHub API
+curl -H "Accept: application/vnd.github.raw+json" \\
+  https://api.github.com/repos/example-org/metadata/contents/business-units.json`,
   },
   { p: 'Business units are only one example. The pattern extends to ownership, environments, dependencies, alerting, access rules, or whatever data structure your tools need. Define its shape once, validate it, and export it.' },
   { h: 'How it fits together' },
   { diagram: true },
   { p: 'CUE validates the model and exports JSON. Everything from our Jenkins shared library to Java and Python applications reads it through generated clients, so they all stay in sync.' },
   { p: 'For typed access we export the schema as OpenAPI and feed it to OpenAPI Generator, which creates the clients and models in each language we need, Groovy included. When the schema changes, we regenerate, and every consumer can pick up the new fields.' },
-  { p: 'The CUE export describes the data but not the API paths. A jq step between the export and the generator adds them, so what comes out is a client as well as the models.' },
+  { p: 'The clients read the exported files straight from GitHub through its API. Those endpoints are not standard REST for our data, so a jq step builds one spec path per exported file before OpenAPI Generator runs.' },
   {
     code: `cue vet ./...
 cue export ./... --out json
 
 # schema to OpenAPI, add paths with jq, then generate for each language
 cue def schema.cue --out openapi+json -o openapi.json
-jq '.paths["/applications"].get = {
-  operationId: "listApplications",
-  responses: {"200": {description: "ok", content: {"application/json": {schema:
-    {type: "array", items: {"$ref": "#/components/schemas/Application"}}}}}}
-}' openapi.json > api.json
+git ls-files 'applications/*.json' | jq -Rn --slurpfile spec openapi.json '
+  reduce inputs as $file ($spec[0];
+    .paths["/repos/example-org/metadata/contents/\\($file)"].get = {
+      operationId: ($file | rtrimstr(".json") | gsub("/"; "_")),
+      responses: {"200": {description: "ok", content: {"application/vnd.github.raw+json":
+        {schema: {"$ref": "#/components/schemas/Application"}}}}}
+    })' > api.json
 openapi-generator-cli generate -i api.json -g groovy -o clients/groovy
 openapi-generator-cli generate -i api.json -g java -o clients/java
 openapi-generator-cli generate -i api.json -g python -o clients/python`,
