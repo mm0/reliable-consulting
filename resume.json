@@ -1,0 +1,238 @@
+{
+  "tagline": "Tech Lead with 15+ years building CI/CD platforms and cloud infrastructure.",
+  "contact": {
+    "email": "mdm410@nyu.edu",
+    "location": {
+      "text": "Los Angeles, CA",
+      "url": "https://goo.gl/maps/LfHQsbt7DBikxva36"
+    },
+    "homepage": {
+      "text": "reliable.consulting",
+      "url": "https://www.reliable.consulting"
+    },
+    "github": {
+      "text": "@mm0",
+      "url": "https://github.com/mm0"
+    },
+    "linkedin": {
+      "text": "linkedin.com/in/mattmarg",
+      "url": "https://www.linkedin.com/in/mattmarg"
+    }
+  },
+  "skills": [
+    {
+      "label": "Cloud & Infrastructure",
+      "items": [
+        "AWS",
+        "Terraform",
+        "OpenTofu",
+        "Vault",
+        "Boundary",
+        "Kubernetes",
+        "Docker",
+        "Helm",
+        "GitOps",
+        "EC2",
+        "S3",
+        "IAM",
+        "VPC",
+        "Systems Manager",
+        "Route 53",
+        "CloudFront",
+        "Akamai"
+      ]
+    },
+    {
+      "label": "CI/CD & Automation",
+      "items": [
+        "Jenkins",
+        "CloudBees",
+        "GitHub Actions",
+        "env0",
+        "Release Management",
+        "Deployment Strategy",
+        "Ansible"
+      ]
+    },
+    {
+      "label": "Observability",
+      "items": [
+        "Splunk",
+        "CloudWatch",
+        "DataDog",
+        "Grafana",
+        "Cloudability",
+        "OpsGenie",
+        "SLOs/SLIs",
+        "Incident Response"
+      ]
+    },
+    {
+      "label": "Languages & Tools",
+      "items": [
+        "Bash",
+        "CueLang",
+        "Git",
+        "Go",
+        "Groovy",
+        "Java",
+        "JavaScript",
+        "JSON",
+        "Linux",
+        "Make",
+        "Python",
+        "YAML"
+      ]
+    },
+    {
+      "label": "Practices",
+      "items": [
+        "Infrastructure as Code",
+        "Platform Engineering",
+        "Incident Management",
+        "Disaster Recovery",
+        "BCP",
+        "Mentorship",
+        "Technical Leadership",
+        "Container Security",
+        "Policy as Code",
+        "Sentinel",
+        "SOC 2 Compliance"
+      ]
+    },
+    {
+      "label": "AI & Agentic Systems",
+      "items": [
+        "LLM Infrastructure",
+        "Machine Learning",
+        "Copilot SDK",
+        "MCP Servers",
+        "Agentic Workflows",
+        "Token Cost Optimization",
+        "AI Usage Analytics"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "dates": "2022 - Present",
+      "company": "Allstate Protection Plans - Remote",
+      "title": "Tech Lead, DevOps Engineering",
+      "bullets": [
+        "Led a globally distributed team of 12 DevOps engineers providing CI/CD, infrastructure, and platform services to 500+ engineers.",
+        "Cut AWS spend from $500K+ to $300K per month by using cost metric APIs to generate reporting and optimize compute, storage, and I/O.",
+        "Designed consistent, metadata-driven deployments using CueLang, implemented organization-wide.",
+        "Led migration of 300+ services and applications from on-premises RHEV to AWS EKS, provisioned with Terraform, following the monolith to microservices transition; owned IAM policy design.",
+        "Cut full-environment deploy and build time 97% by optimizing Gradle plugins and moving from Gradle-based to artifact-based deployments.",
+        "Automated the 4-hour manual DR process for Jenkins CI/CD infrastructure, reducing recovery time to 1 hour.",
+        "Implemented a custom tag-based GitFlow with automated enforcement and rollback strategy, including Liquibase changesets. Set standards for pipeline code, IaC, and automation.",
+        "Migrated and managed 400+ repositories from on-premise GitHub Enterprise to GitHub SaaS using Terraform. Migrated from Terraform to OpenTofu and env0.",
+        "Led post-acquisition migration of legacy CI/CD systems to Allstate infrastructure. Rewrote shared pipeline libraries and standardized practices across the organization.",
+        "Standardized developer AI setup with a Copilot SDK tool that installs skills and agents from a maintained repository.",
+        "Developed 5+ MCP servers integrating ticket tracking, GitHub, and Jenkins.",
+        "Created a tool using Apple Intelligence that analyzes Agility epics and stories to improve communication in architecture meetings.",
+        "Added token optimization and usage statistics to control AI cost and measure adoption."
+      ]
+    },
+    {
+      "dates": "2019 - 2022",
+      "company": "Allstate Protection Plans - Remote",
+      "title": "Senior DevOps Engineer",
+      "bullets": [
+        "Designed GitOps deployment workflows and Infrastructure as Code standards, and drove adoption across the organization.",
+        "Built the CloudBees CI platform, managing jobs as code with Job DSL and Pipeline Template Catalogs.",
+        "Established release process and branching standards, and integrated artifact repositories and security scanning ahead of the cloud migration.",
+        "Improved reliability, review, and consistency of Liquibase database schema deployments across environments.",
+        "Mentored teams and resolved critical blockers across software, platform, and release engineering."
+      ]
+    },
+    {
+      "dates": "2017 - 2019",
+      "company": "Various - Remote",
+      "title": "DevOps Consultant",
+      "bullets": [
+        "Delivered DevOps consulting for clients including Technologent, Farmers Insurance, and CloudOptimizer.io.",
+        "Automated CI/CD and configuration management for Red Hat, IBM, and Oracle enterprise environments using Jenkins and Ansible.",
+        "Rolled out Ansible Tower for Red Hat and IBM JBoss enterprise environments.",
+        "Rewrote and completed a Terraform provider in Go for Cherry Servers, a bare-metal hosting company.",
+        "Architected serverless and containerized solutions using AWS Lambda, API Gateway, Node.js, Docker, and Kubernetes."
+      ]
+    },
+    {
+      "dates": "2014 - 2017",
+      "company": "Tradesy (Acquired) - Santa Monica, CA",
+      "title": "Lead DevOps Engineer",
+      "bullets": [
+        "Built and led the DevOps team, growing it to 6 engineers supporting 50+ developers. Owned a $1MM+ annual AWS budget.",
+        "Created CI/CD pipelines and cloud infrastructure as code from scratch, and scaled infrastructure to support rapid company growth.",
+        "Established monitoring and incident response with OpsGenie, Splunk, and CloudWatch.",
+        "Engineered dynamic AWS QA, CI, and Staging environments, enabling rapid integration with minimal deployment risk.",
+        "Drove scalability with Auto Scaling and performance testing. Led the initial transition to microservices, evaluating Kubernetes in its early releases and providing a patch to Google that was merged upstream.",
+        "Migrated the full infrastructure from managed physical servers to AWS.",
+        "Built highly available, auto-scaling production infrastructure with ELB, HAProxy, Percona, Elasticsearch, Redis, and RabbitMQ.",
+        "Configured Akamai DNS and CDN and ModSecurity rules to protect and analyze production traffic.",
+        "Automated local developer environment setup with Vagrant, VirtualBox, Bash, and Ansible."
+      ]
+    },
+    {
+      "dates": "2013 - 2014",
+      "company": "Vinport Marketing - New York, NY",
+      "title": "Full Stack Developer, Consultant",
+      "bullets": [
+        "Independently maintained and extended a Magento e-commerce platform, building custom plugins and managing the AWS infrastructure and databases."
+      ]
+    },
+    {
+      "dates": "2012 - 2013",
+      "company": "Prolific Interactive - Brooklyn, NY",
+      "title": "Backend Developer",
+      "bullets": [
+        "Led backend development and server administration for an interactive digital agency.",
+        "Designed and built software in PHP, Node.js, and Objective-C.",
+        "Built a reusable CRUD API framework and used it to develop backend APIs for iOS apps.",
+        "Administered MySQL and MongoDB databases and AWS servers, and created a custom CLI tool for automation.",
+        "Provided system administration supporting a team of 10 engineers."
+      ]
+    },
+    {
+      "dates": "2010 - 2012",
+      "company": "WonderMode.com - New York, NY",
+      "title": "Lead Developer, Consultant",
+      "bullets": [
+        "Developed the frontend and LAMP backend for wonderMode.com, an e-commerce fashion startup that launched in spring 2011.",
+        "Administered LAMP servers on AWS and Rackspace.",
+        "Built custom PHP and jQuery modules for the shopping cart and content management, plus an admin dashboard that let non-technical staff manage orders, global shipments, and payments. Integrated payment processing and shipping automation through third-party APIs."
+      ]
+    },
+    {
+      "dates": "2010",
+      "company": "US Dept of Commerce - New York, NY",
+      "title": "Technology Automation Clerk",
+      "bullets": [
+        "Provided system administration and computer repair for hundreds of computers in an administrative office, including user accounts and ticket management."
+      ]
+    },
+    {
+      "dates": "2008 - 2010",
+      "company": "NYU Liberal Studies - New York, NY",
+      "title": "Assistant to the Instructional Technology Coordinator",
+      "bullets": [
+        "Administered the Blackboard course management system used by the department for shared resources.",
+        "Built and managed websites and blogs hosting learning resources and media for the department."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "dates": "2026",
+      "school": "Cornell University",
+      "degree": "Applied Machine Learning and AI Certificate",
+      "url": "https://mycredentials.ecornell.cornell.edu/credential/RgPRDXcJWl"
+    },
+    {
+      "dates": "2006 - 2010",
+      "school": "New York University",
+      "degree": "BA in Computer Science & Economics"
+    }
+  ]
+}
