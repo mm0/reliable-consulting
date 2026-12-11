@@ -12,7 +12,7 @@ function StudyCard({ study, index }) {
         ? <span className="soon-tag">{study.draft ? 'Coming soon' : 'Post'}</span>
         : <div className="stat-value grad">{study.metric}</div>}
       <h3 className="card-title">{study.title}</h3>
-      <p>{study.draft || study.post ? study.summary : study.metricLabel}</p>
+      <p>{study.draft ? study.teaser : study.post ? study.summary : study.metricLabel}</p>
       <span className="card-link">{study.draft ? 'Preview' : study.post ? 'Read post' : 'Read case study'} →</span>
     </Link>
   )

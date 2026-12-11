@@ -24,7 +24,7 @@ export function Rounds() {
         <div className="flow-node">Earlier rounds</div>
         <div className="flow-node strong">
           <div>Real task, done together</div>
-          <small>up to 2-3 hours, both still keen</small>
+          <small>natural length, both still keen</small>
         </div>
       </div>
       <figcaption>The bars show candidate energy.</figcaption>

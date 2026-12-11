@@ -118,7 +118,7 @@ export default function CaseStudy() {
               ? <span className="soon-tag">{o.draft ? 'Coming soon' : 'Post'}</span>
               : <div className="stat-value grad">{o.metric}</div>}
             <h3 className="card-title">{o.title}</h3>
-            <p>{o.draft || o.post ? o.summary : o.metricLabel}</p>
+            <p>{o.draft ? o.teaser : o.post ? o.summary : o.metricLabel}</p>
             <span className="card-link">{o.draft ? 'Preview' : o.post ? 'Read post' : 'Read case study'} →</span>
           </Link>
         ))}

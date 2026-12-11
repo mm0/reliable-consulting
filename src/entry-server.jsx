@@ -38,7 +38,7 @@ for (const [slug, p] of Object.entries(projectData)) {
   pages[`/projects/${slug}`] = { title: `${p.title} | ${SITE}`, description: clip(plain(p.description || '') || `${p.role}. ${p.technologies}`) }
 }
 for (const c of caseStudies) {
-  pages[`/results/${c.slug}`] = { title: `${c.title} | ${SITE}`, description: clip(c.summary), noindex: !!c.draft }
+  pages[`/results/${c.slug}`] = { title: `${c.title} | ${SITE}`, description: clip(c.draft ? c.teaser : c.summary), noindex: !!c.draft }
 }
 
 export const routes = Object.keys(pages)

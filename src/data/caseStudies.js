@@ -7,8 +7,8 @@ import { strategyPost } from './strategyPost'
 // A `post` entry is a written article (blocks) instead of a metric case study.
 export const context ='Allstate Protection Plans · Tech Lead, DevOps Engineering'
 
-// `draft: true` entries are placeholders for posts still being written: no metric or details,
-// shown as "Coming soon", and kept out of search engines and the sitemap.
+// `draft: true` entries are shown as "Coming soon" with only `teaser` (no metric or details),
+// and are kept out of search engines. Remove them from public/sitemap.xml too.
 export const caseStudies = [
   {
     slug: 'tech-strategy',
@@ -18,6 +18,8 @@ export const caseStudies = [
   },
   {
     slug: 'aws-cost',
+    draft: true,
+    teaser: 'A write-up on bringing AWS spend down. Coming soon.',
     title: 'Cutting AWS spend 40%',
     metric: '$500K+ → $300K',
     metricLabel: 'monthly AWS spend',
@@ -31,6 +33,8 @@ export const caseStudies = [
   },
   {
     slug: 'eks-migration',
+    draft: true,
+    teaser: 'A write-up on moving services to AWS EKS. Coming soon.',
     title: 'Migrating 300+ services to AWS EKS',
     metric: '300+',
     metricLabel: 'services and applications migrated',
@@ -45,6 +49,8 @@ export const caseStudies = [
   },
   {
     slug: 'build-deploy-time',
+    draft: true,
+    teaser: 'A write-up on making builds and deploys faster. Coming soon.',
     title: 'Cutting build and deploy time 97%',
     metric: '97%',
     metricLabel: 'faster full-environment build and deploy',
@@ -57,6 +63,8 @@ export const caseStudies = [
   },
   {
     slug: 'jenkins-dr',
+    draft: true,
+    teaser: 'A write-up on automating disaster recovery. Coming soon.',
     title: 'Automating Jenkins disaster recovery',
     metric: '4h → 1h',
     metricLabel: 'recovery time',
