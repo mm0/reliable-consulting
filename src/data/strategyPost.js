@@ -24,7 +24,7 @@ export const strategyPost = [
       ['Mixed metadata.', 'Where an app runs, how it runs and what it is are different things. I split metadata into automation, runtime, deployment and application, and version each where it belongs. Git is not bad for querying when it is structured well. Clients can use GitHub itself as the API, which saves you from maintaining a homegrown service layer. At some size, though, configuration is really data and deserves to be treated that way.'],
       ['Pets, not cattle.', 'Templates built around environment names make every move harder. Passing explicit values is easier.',
         'For example, name profiles for what they do, such as a small connection pool or a message consumer, not for an environment, so you can compose them at deploy time. Overrides are temporary fixes.'],
-      ['Homegrown where a standard exists.', 'Unmaintained custom code often repeats what a framework or Terraform now does natively. The same goes for a web of custom starter libraries, where a bill of materials is often enough.'],
+      ['Homegrown where a standard exists.', 'Unmaintained custom code often repeats what a standard framework or tool now does out of the box. The same goes for a web of custom starter libraries, where a bill of materials is often enough.'],
       ['Releases that depend on moving parts.', 'Everything a deploy needs, database changes included, belongs in the artifact, so a release never depends on a branch that can move.'],
     ],
   },
