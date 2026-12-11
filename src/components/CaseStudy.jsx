@@ -4,8 +4,9 @@ import { caseStudies, context } from '../data/caseStudies'
 import NotFound from './NotFound'
 import MetadataFlow from './MetadataFlow'
 import { Rounds, Delegation } from './InterviewDiagrams'
+import { Simmer, Pdca } from './StrategyDiagrams'
 
-const DIAGRAMS = { rounds: Rounds, delegation: Delegation }
+const DIAGRAMS = { rounds: Rounds, delegation: Delegation, simmer: Simmer, pdca: Pdca }
 
 export default function CaseStudy() {
   const { slug } = useParams()
@@ -57,6 +58,13 @@ export default function CaseStudy() {
                   {b.file && <div className="post-file">{b.file}</div>}
                   <pre><code>{b.code}</code></pre>
                 </div>
+              )
+            }
+            if (b.list) {
+              return (
+                <ul key={i}>
+                  {b.list.map(([lead, text]) => <li key={lead}><strong>{lead}</strong> {text}</li>)}
+                </ul>
               )
             }
             return <p key={i}>{b.p}</p>

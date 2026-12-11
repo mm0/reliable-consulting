@@ -2,6 +2,7 @@
 // (src/data/resume.json). Add detail (timeline, team, constraints) only when it is true.
 import { cuelangPost } from './cuelangPost'
 import { interviewPost } from './interviewPost'
+import { strategyPost } from './strategyPost'
 
 // A `post` entry is a written article (blocks) instead of a metric case study.
 export const context ='Allstate Protection Plans · Tech Lead, DevOps Engineering'
@@ -11,9 +12,9 @@ export const context ='Allstate Protection Plans · Tech Lead, DevOps Engineerin
 export const caseStudies = [
   {
     slug: 'tech-strategy',
-    title: 'Tech Strategy',
-    draft: true,
-    summary: 'A write-up on tech strategy. Coming soon.',
+    title: 'Tech Strategy: keep it at a simmer',
+    summary: 'Why custom tooling starts to drag, and how I would change it without boiling over.',
+    post: strategyPost,
   },
   {
     slug: 'aws-cost',
