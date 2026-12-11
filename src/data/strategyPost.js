@@ -3,7 +3,7 @@
 export const strategyPost = [
   { p: "Why can't we ever build something that just makes sense?" },
   { p: 'Most engineers have asked it. Usually the people who built the system would ask it too. The custom tooling that got a company here is often what slows it down next. Nobody did anything wrong. It just stopped being allowed to change.' },
-  { p: 'Those homegrown solutions are an accomplishment, often built before a standard answer existed. Once they stop changing, fragility and complexity grow, people prefer control over trust, and silos form. These are patterns I have seen, what I would try, and what I still do not know.' },
+  { p: 'Those homegrown solutions are an accomplishment, often built before a standard answer existed. Once they stop changing, fragility and complexity grow, people prefer control over trust, and silos form. These are patterns I have seen, how I would go about it, and what I still do not know.' },
 
   { h: 'Keep it at a simmer' },
   { p: 'Just enough steam to keep things moving without reaching a boiling point. SIMMER also spells out where I would want to end up.' },
@@ -37,7 +37,7 @@ export const strategyPost = [
   { p: 'If a team owns a service but cannot upgrade it, ownership is not real. A half-done upgrade means maintaining everything twice. Before moving off a platform, the replacements need to be planned, not discovered afterwards.' },
   { p: 'Release pain is often treated by limiting release branches. The causes tend to be elsewhere: coupled services, global configuration, no versioned contracts and not enough automated testing. Automation cannot replace people wanting to understand the process.' },
 
-  { h: 'What I would try' },
+  { h: 'How I would go about it' },
   { p: 'I would start with one list of critical tech debt that shows what each item affects, what it unlocks and what can run in parallel.' },
   {
     list: [
