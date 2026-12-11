@@ -67,6 +67,6 @@ export const strategyPost = [
   { p: 'How to fix the culture part. Tooling I can change. Shared values take people above and below me.' },
 
   { h: 'Finishing' },
-  { p: 'Of everything above, finishing is the one closest to how I try to live. I would rather stay with a job through to completion than leave it nearly done. On a hike or a climb, the top is not the place to slow down. The last stretch is part of the climb, and so is the way back down.' },
-  { p: 'Work is the same. Do not leave the last bit undone, push back when priorities churn, and when you get there, plan the next one.' },
+  { p: 'Of everything above, finishing is the one closest to how I try to live. On a hike or a climb, the stretch just below the top is often where your legs most want to slow down. I would rather keep going, and then stop at the peak long enough to enjoy it. The view is good, but the best part is knowing you made it through the hard part.' },
+  { p: 'Work is the same. Stay with a job through to completion, even when priorities churn and the last bit is the dullest or the hardest. Then take a moment to enjoy it with the people who got you there, before planning the next climb.' },
 ]
