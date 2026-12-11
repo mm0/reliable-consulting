@@ -31,7 +31,7 @@ export const strategyPost = [
 
   { h: 'GitOps as the backbone' },
   { p: 'Much of the above gets easier when Git is the source of truth. A change is proposed, reviewed and merged like code. You can see who changed what and why, roll it back, and compare what is running with what was agreed.' },
-  { p: 'Git is also not bad for querying when it is structured well. Clients can use GitHub itself as the API, which saves you from maintaining a homegrown service layer. At some size configuration is really data and deserves to be treated that way.' },
+  { p: 'Git is also not bad for querying when it is structured well. Clients can use GitHub itself as the API, which saves you from maintaining a homegrown service layer. At some size, configuration is really data and deserves to be treated that way.' },
 
   { h: 'Upgrades, migrations and releases' },
   { p: 'If a team owns a service but cannot upgrade it, ownership is not real. A half-done upgrade means maintaining everything twice. Before moving off a platform, the replacements need to be planned, not discovered afterwards.' },
