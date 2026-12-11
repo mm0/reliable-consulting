@@ -29,7 +29,7 @@ export const interviewPost = [
   { h: 'A format you can reuse' },
   { p: 'Think of it as a simulated piece of work, or a small adventure you go on together. Mine was Jenkins, yours can be anything close to the real job. Pick a task with a clear start and leave it open-ended, both in time and in target. Work on it with them, say up front what help is allowed, including AI, and pay attention to how they think and work. What they choose to bring into the session says a lot about their creativity. The interview becomes something you build together, not something one side performs for the other. It does ask more of the candidate in one sitting, so say so beforehand.' },
   { h: 'What I would add' },
-  { p: 'A way to see how well someone delegates. More of the work now means handing some tasks to AI, and sharing others so knowledge does not sit with one person. Both help the company and the team.' },
+  { p: 'A way to see how well someone delegates. More of the work now means handing some tasks to AI, and passing others to teammates so knowledge does not sit with one person. Both help the company and the team.' },
   { p: 'In an exercise like this I would watch what a candidate hands off, how clearly they explain it, how they check what comes back, and whether someone else could pick up where they left off.' },
   { diagram: 'delegation' },
   { p: 'I would run this kind of interview again, with delegation on my list this time.' },
