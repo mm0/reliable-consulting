@@ -32,5 +32,5 @@ export const interviewPost = [
   { p: 'A way to see how well someone delegates. More of the work now means handing some tasks to AI, and sharing others so knowledge does not sit with one person. Both help the company and the team.' },
   { p: 'In an exercise like this I would watch what a candidate hands off, how clearly they explain it, how they check what comes back, and whether someone else could pick up where they left off.' },
   { diagram: 'delegation' },
-  { p: 'I would run it again.' },
+  { p: 'I would run this kind of interview again, with delegation on my list this time.' },
 ]
