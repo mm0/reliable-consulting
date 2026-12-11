@@ -7,6 +7,7 @@ import TechStack from './TechStack'
 import Upwork from './Upwork'
 import GitHubRepos from './GitHubRepos'
 import { portfolio } from '../data/portfolio'
+import { caseStudies } from '../data/caseStudies'
 import useReveal from '../useReveal'
 
 const order = (slug) => portfolio.findIndex(p => p.slug === slug)
@@ -29,28 +30,24 @@ const previewItems = [
 const stats = [
   { value: '12', label: 'engineers led, globally distributed' },
   { value: '500+', label: 'engineers supported with CI/CD and platform services' },
-  { value: '40%', label: 'AWS spend cut, from $500K+ to $300K per month', to: '/results/aws-cost' },
-  { value: '97%', label: 'faster full-environment build and deploy', to: '/results/build-deploy-time' },
-  { value: '300+', label: 'services migrated from on-prem to AWS EKS', to: '/results/eks-migration' },
+  { value: '40%', label: 'AWS spend cut, from $500K+ to $300K per month' },
+  { value: '97%', label: 'faster full-environment build and deploy' },
+  { value: '300+', label: 'services migrated from on-prem to AWS EKS' },
   { value: '400+', label: 'repositories migrated to GitHub SaaS with Terraform' },
-  { value: '4h → 1h', label: 'disaster recovery, fully automated with Jenkins', to: '/results/jenkins-dr' },
+  { value: '4h → 1h', label: 'disaster recovery, fully automated with Jenkins' },
   { value: '5+', label: 'MCP servers built for tickets, GitHub and Jenkins' },
 ]
 
+const posts = caseStudies.filter((c) => c.post && !c.draft)
+
 function Stat({ stat, index }) {
   const ref = useReveal()
-  const style = { transitionDelay: `${index * 80}ms` }
-  const body = (
-    <>
+  return (
+    <div ref={ref} className="stat reveal" style={{ transitionDelay: `${index * 80}ms` }}>
       <div className="stat-value grad">{stat.value}</div>
       <div className="stat-label">{stat.label}</div>
-      {stat.to && <div className="stat-more">Read how →</div>}
-    </>
+    </div>
   )
-  // Stats backed by a case study are links; the rest are plain tiles.
-  return stat.to
-    ? <Link ref={ref} to={stat.to} className="stat stat-link reveal" style={style}>{body}</Link>
-    : <div ref={ref} className="stat reveal" style={style}>{body}</div>
 }
 
 export default function Home() {
@@ -104,6 +101,21 @@ export default function Home() {
         </div>
         <div className="stats">
           {stats.map((s, i) => <Stat key={s.label} stat={s} index={i} />)}
+        </div>
+      </section>
+      <section className="section wrap">
+        <div className="section-head">
+          <h2>Writing</h2>
+          <Link to="/results" className="kicker">All case studies</Link>
+        </div>
+        <div className="grid">
+          {posts.map((p) => (
+            <Link key={p.slug} to={`/results/${p.slug}`} className="card">
+              <h3 className="card-title">{p.title}</h3>
+              <p>{p.summary}</p>
+              <span className="card-link">Read post →</span>
+            </Link>
+          ))}
         </div>
       </section>
       <TechStack />
