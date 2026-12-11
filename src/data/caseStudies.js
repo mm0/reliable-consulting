@@ -18,7 +18,7 @@ export const caseStudies = [
   },
   {
     slug: 'saas-interdependency-risk',
-    title: 'The real risk of SaaS interdependency',
+    title: 'Building a resilient economy, one expert at a time',
     draft: true,
     teaser: 'A write-up on SaaS interdependency risk and investing in the people who run your technology. Coming soon.',
   },
