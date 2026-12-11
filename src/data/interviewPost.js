@@ -15,7 +15,7 @@ export const interviewPost = [
   { diagram: 'calendar' },
   { p: 'They joined, and showed the same on the job: a strong work ethic, and equally capable working alone or with others. They were as much of a pleasure to work with as they had been in the interview, and they later praised that interview again.' },
   { h: 'Why it works' },
-  { p: 'Hiring teams want to spend as few hours as possible. But you also want to see that your time will pay off, and sometimes the only way to see it is to put in more of it at the start. A larger investment in one real work session, from both sides, tells you more than another round of puzzles, and it could replace some of those rounds.' },
+  { p: 'Hiring teams want to spend as few hours as possible. But you also want to see that your time will pay off, and sometimes the only way to see it is to put in more of it at the start. A larger investment in one real work session, from both sides, tells you more than another round of puzzles, and it could replace some of those rounds. And if a company can’t spare this time up front, it may be a sign that its people are stretched thin, with little room to flex. That is worth knowing on both sides.' },
   { h: 'The social contract, early' },
   { p: 'This part matters to me. Usually the social contract comes late in the process. That is when both sides finally show real interest in the work and find out whether they work well together. A real work session starts it on day one. The candidate sees what the work and the team are like, we see how they take to it, and both can make an informed choice.' },
   { h: 'What I am really looking for' },
