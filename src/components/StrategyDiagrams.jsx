@@ -30,7 +30,7 @@ const SIGNS = {
   'Everything central.': ['One huge shared file', 'Each app owns its config'],
   'Manual changes.': ['Console clicks', 'Code + drift check'],
   'Mixed metadata.': ['Where, how, what in one pile', 'Split and versioned'],
-  'Pets, not cattle.': ['Built around env names', 'Explicit values'],
+  'Pets, not cattle.': ['Built around env names', 'Explicit values, grouped by function'],
   'Homegrown where a standard exists.': ['Custom code', 'Standard tool'],
   'Releases that depend on moving parts.': ['Reads a live branch', 'All in the artifact'],
 }
