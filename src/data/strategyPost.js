@@ -63,7 +63,7 @@ export const strategyPost = [
   },
 
   { h: 'What I still do not know' },
-  { p: 'How to fix the culture part. Tooling I can change. Shared values take people above and below me.' },
+  { p: 'How to fix the culture part. Tooling I can change. Shared values take buy-in from leadership and from the whole team.' },
 
   { h: 'Finishing' },
   { p: 'Of everything above, finishing is the one closest to how I try to live. On a hike or a climb, the stretch just below the top is often where your legs most want to slow down. I would rather keep going, and then stop at the peak long enough to enjoy it. The view is good, but the best part is knowing you made it through the hard part.' },
