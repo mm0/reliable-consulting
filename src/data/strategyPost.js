@@ -72,5 +72,5 @@ export const strategyPost = [
 
   { h: 'Finishing' },
   { p: 'Of everything above, finishing is the one closest to how I try to live. On a hike or a climb, the stretch just below the top is often where your legs most want to slow down. I would rather keep going, or even pick up the pace, and then stop at the peak long enough to enjoy it. At the top I try to appreciate both: the view, and knowing I made it through the hard part.' },
-  { p: 'Work is the same. Stay with a job through to completion, even when priorities churn and the last bit is the dullest or the hardest. Then take a moment to enjoy it with the people who got you there, before planning the next climb.' },
+  { p: 'Work is the same. I stay with a job through to completion, even when priorities churn and the last bit is the dullest or the hardest. Then take a moment to enjoy it with the people who got you there, before planning the next climb.' },
 ]
