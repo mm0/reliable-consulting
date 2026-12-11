@@ -4,7 +4,7 @@ export const cuelangPost = [
   { p: 'Every application carries facts about itself: how it builds, what it needs to run, which databases and topics it touches, how it differs between environments. Ours had spread across a central YAML repo, pipeline files, plugins and separate config repos. Many tools read that data, each in its own way. Changing one field meant working out who else depended on it, and some settings were added by code, so the files did not tell you what would actually run.' },
   { h: 'Why CUE' },
   { p: 'YAML holds data but has no opinion about it. A typo in a key or a port written as a string is found by whatever breaks first. In CUE the types, the rules and the values are the same language, so validation comes built in.' },
-  { p: "Definitions also build on each other, so a shared shape is written once and extended per application. And a value can't be silently overridden. If two files disagree, you get an error. Only fields marked as defaults can change." },
+  { p: "Definitions also build on each other, so a shared shape is written once and extended per application. And a value can't be silently overridden. If two files disagree, you get an error. Only fields marked as defaults can change.", link: { href: 'https://cuelang.org/docs/', label: 'Read the CUE docs' } },
   {
     file: 'schema.cue',
     code: `package metadata

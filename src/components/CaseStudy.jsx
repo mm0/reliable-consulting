@@ -75,7 +75,12 @@ export default function CaseStudy() {
                 </ul>
               )
             }
-            return <p key={i}>{b.p}</p>
+            return (
+              <p key={i}>
+                {b.p}
+                {b.link && <> <a href={b.link.href} target="_blank" rel="noreferrer">{b.link.label}</a></>}
+              </p>
+            )
           })}
         </article>
       </div>
