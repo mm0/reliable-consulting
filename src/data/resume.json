@@ -94,7 +94,7 @@
           "compact": "Led globally distributed team of 12 engineers supporting 500+ engineers."
         },
         {"text": "Cut AWS spend from $500K+ to $300K per month by using cost metric APIs to generate reporting and optimize compute, storage, and I/O."},
-        {"text": "Designed and implemented consistent, metadata-driven deployments using CueLang."},
+        {"text": "Designed consistent, metadata-driven deployments using CueLang, implemented organization-wide."},
         {"text": "Led migration of 300+ services and applications from on-premises RHEV to AWS EKS, provisioned with Terraform, following the monolith to microservices transition; owned IAM policy design."},
         {"text": "Cut full-environment deploy and build time 97% by optimizing Gradle plugins and moving from Gradle-based to artifact-based deployments."},
         {
