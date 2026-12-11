@@ -65,7 +65,8 @@ businessUnitList: [for name, _ in businessUnits {name}]`,
 # ["finance", "service"]
 
 # once committed, the same list through the GitHub API
-curl -H "Accept: application/vnd.github.raw+json" \\
+curl -H "Authorization: Bearer $GITHUB_TOKEN" \\
+  -H "Accept: application/vnd.github.raw+json" \\
   https://api.github.com/repos/example-org/metadata/contents/business-units.json`,
   },
   { p: 'Business units are only one example. The pattern extends to ownership, environments, dependencies, alerting, access rules, or whatever data structure your tools need. Define its shape once, validate it, and export it.' },
@@ -73,16 +74,20 @@ curl -H "Accept: application/vnd.github.raw+json" \\
   { diagram: true },
   { p: 'CUE validates the model and exports JSON. Everything from our Jenkins shared library to Java and Python applications reads it through generated clients, so they all stay in sync.' },
   { p: 'For typed access we export the schema as OpenAPI and feed it to OpenAPI Generator, which creates the clients and models in each language we need, Groovy included. When the schema changes, we regenerate, and every consumer can pick up the new fields.' },
-  { p: 'The clients read the exported files straight from GitHub through its API. Those endpoints are not standard REST for our data, so a jq step builds one spec path per exported file before OpenAPI Generator runs.' },
+  { p: 'The clients read the exported files straight from GitHub through its API. Those endpoints are not standard REST for our data, so a jq step builds the spec before OpenAPI Generator runs. It takes the GitHub URL and the metadata repo path, adds one path per exported file, and declares how to authenticate with GitHub.' },
   {
     code: `cue vet ./...
 cue export ./... --out json
 
-# schema to OpenAPI, add paths with jq, then generate for each language
+# schema to OpenAPI, add GitHub details with jq, then generate for each language
 cue def schema.cue --out openapi+json -o openapi.json
-git ls-files 'applications/*.json' | jq -Rn --slurpfile spec openapi.json '
-  reduce inputs as $file ($spec[0];
-    .paths["/repos/example-org/metadata/contents/\\($file)"].get = {
+git ls-files 'applications/*.json' | jq -Rn --slurpfile spec openapi.json \\
+  --arg api https://api.github.com --arg repo example-org/metadata '
+  reduce inputs as $file ($spec[0]
+      | .servers = [{url: $api}]
+      | .components.securitySchemes.github = {type: "http", scheme: "bearer"}
+      | .security = [{github: []}];
+    .paths["/repos/\\($repo)/contents/\\($file)"].get = {
       operationId: ($file | rtrimstr(".json") | gsub("/"; "_")),
       responses: {"200": {description: "ok", content: {"application/vnd.github.raw+json":
         {schema: {"$ref": "#/components/schemas/Application"}}}}}
