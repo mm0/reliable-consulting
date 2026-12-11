@@ -6,7 +6,7 @@ export const interviewPost = [
   { p: "I'm glad the decision was not mine alone. The team's view carried, they were hired, and they became one of our strongest performers, with a strong work ethic and a real ability to work both independently and as part of a team. I had misjudged them, and I blame the process: long, many interviewers, and exercises that looked a lot like LeetCode." },
   { diagram: 'energy' },
   { h: 'What I tried instead' },
-  { p: 'For another Senior DevOps Engineer role, the exercise was real work: run Jenkins locally in Docker, then take it as far as you can in configuring it and making it operational. We did it together.' },
+  { p: 'For another Senior DevOps Engineer role, the exercise was real work: run Jenkins locally in Docker, then take it as far as you can in configuring it and making it operational. I prepared what the exercise needed beforehand, and we did it together.' },
   { diagram: 'noYes' },
   { p: 'I said they could use AI once. They chose not to, and still showed their prowess.' },
   { diagram: 'rounds' },
