@@ -48,10 +48,10 @@ export function Energy() {
         <text x="95" y="82" className="small">Round 1</text>
         <text x="95" y="106">&quot;So excited!&quot;</text>
       </Panel>
-      <Panel label="Round five: battery nearly empty and worn out">
+      <Panel label="Round four: battery nearly empty and worn out">
         <Person x={45} y={28} mood="sad" />
         <Battery level={0.1} />
-        <text x="95" y="82" className="small">Round 5</text>
+        <text x="95" y="82" className="small">Round 4</text>
         <text x="95" y="106">&quot;Sure... a loop...&quot;</text>
       </Panel>
     </figure>
