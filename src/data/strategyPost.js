@@ -56,7 +56,8 @@ export const strategyPost = [
   {
     list: [
       ['Room to talk.', 'People get to finish their thoughts, and no design is so complex that one person has to maintain it.'],
-      ['Research first.', 'Others have experienced much of this, and Google’s SRE workbook is a good start. Custom or temporary needs a strong reason.'],
+      ['Research first.', 'Others have experienced much of this, and Google’s SRE workbook is a good start. Custom or temporary needs a strong reason.', null,
+        { href: 'https://sre.google/workbook/table-of-contents/', label: 'Read the SRE workbook' }],
       ['Design for the ideal,', 'then adjust for the limits you actually have.'],
       ['Sell the change.', 'Compare it with today, short and long term.'],
       ['Review widely.', 'The people who run a system should see its design, not only architects.'],

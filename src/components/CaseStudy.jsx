@@ -64,9 +64,10 @@ export default function CaseStudy() {
             if (b.list) {
               return (
                 <ul key={i}>
-                  {b.list.map(([lead, text, example]) => (
+                  {b.list.map(([lead, text, example, link]) => (
                     <li key={lead}>
                       <strong>{lead}</strong> {text}
+                      {link && <> <a href={link.href} target="_blank" rel="noreferrer">{link.label}</a></>}
                       {example && <ul><li>{example}</li></ul>}
                       <SignFlow lead={lead} />
                     </li>
