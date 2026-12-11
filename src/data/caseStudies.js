@@ -17,12 +17,6 @@ export const caseStudies = [
     post: strategyPost,
   },
   {
-    slug: 'saas-interdependency-risk',
-    title: 'Building a resilient economy, one expert at a time',
-    draft: true,
-    teaser: 'A write-up on SaaS interdependency risk and investing in the people who run your technology. Coming soon.',
-  },
-  {
     slug: 'aws-cost',
     draft: true,
     teaser: 'A write-up on bringing AWS spend down. Coming soon.',
