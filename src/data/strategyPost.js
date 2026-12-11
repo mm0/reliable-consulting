@@ -7,7 +7,7 @@ export const strategyPost = [
 
   { h: 'Keep it at a simmer' },
   { p: 'Anyone who cooks knows the difference. Turn the heat off and nothing happens. Turn it all the way up and it boils over or burns on the bottom. A simmer takes adjusting the flame, and once you have, you can use your experience to gauge that it can run on autopilot, with expected results, for at least a certain amount of time.' },
-  { p: 'Just enough steam to keep things moving without reaching a boiling point. SIMMER also spells out how I want my team to function: not cooked, and not cold.' },
+  { p: 'Just enough steam to keep things moving without reaching a boiling point. SIMMER also spells out how I want my team to function: turning out wonderful results without getting overcooked or going cold.' },
   { diagram: 'simmer' },
 
   { h: 'What gets in the way' },
