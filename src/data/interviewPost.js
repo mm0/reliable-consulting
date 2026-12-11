@@ -3,7 +3,7 @@ export const interviewPost = [
   { p: "As technical leaders we are often asked to judge the ability of job applicants. I don't think the usual process does it well." },
   { h: 'Where it failed me' },
   { p: 'I once interviewed a candidate for a senior DevOps role. I was the last of several interviewers, and by the time they got to me they were tired and had little energy for the coding exercise. I came away unimpressed, while everyone else had given positive reviews.' },
-  { p: 'They were hired and became one of our strongest performers, with a strong work ethic and a real ability to work both independently and as part of a team. I had misjudged them, and I blame the process: long, many interviewers, and exercises that looked a lot like LeetCode.' },
+  { p: "I'm glad the decision was not mine alone. The team's view carried, they were hired, and they became one of our strongest performers, with a strong work ethic and a real ability to work both independently and as part of a team. I had misjudged them, and I blame the process: long, many interviewers, and exercises that looked a lot like LeetCode." },
   { diagram: 'energy' },
   { h: 'What I tried instead' },
   { p: 'For another Senior DevOps Engineer role, the exercise was real work: run Jenkins locally in Docker, then take it as far as you can in configuring it and making it operational. We did it together.' },
