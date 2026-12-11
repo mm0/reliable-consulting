@@ -21,7 +21,7 @@ export const interviewPost = [
   { p: 'It asks more of the candidate in one sitting, so say so beforehand. And this is one hire, not a study. I would run it again.' },
   { h: 'What I am really looking for' },
   { p: 'What matters is that the candidate shows the technical enthusiasm it takes to master the technologies they will use on the job.' },
-  { p: 'Reviewing code alone limits what you can assess. It can let LeetCode experts through. And someone who does less well, but says they are still learning to code, as is common in DevOps, leaves you relying on their word instead of seeing who they are.' },
+  { p: 'Reviewing code alone limits what you can assess. It can let LeetCode experts through. I have real sympathy for someone who wants to learn the coding side on the job, which is common in DevOps. A code review is just not the right way to find out whether they will. It leaves you relying on their word, when what you need is to watch them learn.' },
   { p: 'Quizzes, whiteboards and take-homes share the same weakness. They all judge a stand-in for the work, and reward people who practice for the test.' },
   { p: 'I also find a live session much better than a take-home exercise. A take-home shows you a finished result, not how the person got there. You cannot see how they ask questions, handle being stuck or work with others, and it is hard to know how much of it was theirs. The candidate spends the hours alone and learns nothing about the team. In a live session, both sides invest the same time and both get something from it.' },
   { h: 'Not a new idea' },
