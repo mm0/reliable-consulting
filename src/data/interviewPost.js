@@ -13,7 +13,7 @@ export const interviewPost = [
   { h: 'What happened' },
   { p: 'The call was booked for 30 minutes to an hour, and we let it run its natural length. The candidate was happy to keep going and praised the process during the interview. I could see they enjoyed the challenge and could work through it as part of a team.' },
   { diagram: 'calendar' },
-  { p: 'They joined, and showed the same on the job: a strong work ethic, and equally capable working alone or with others. They later praised the interview again.' },
+  { p: 'They joined, and showed the same on the job: a strong work ethic, and equally capable working alone or with others. They proved as much of a pleasure to work with as they were in the interview, and later praised it again.' },
   { h: 'Why it works' },
   { p: 'Hiring teams want to spend as few hours as possible. But you also want to see that your time will pay off, and sometimes the only way to see it is to put in more of it at the start. A larger investment in one real work session, from both sides, tells you more than another round of puzzles, and it could replace some of those rounds.' },
   { h: 'The social contract, early' },
