@@ -71,16 +71,22 @@ curl https://metadata.example.com/business-units`,
   { h: 'How it fits together' },
   { diagram: true },
   { p: 'CUE validates the model and exports JSON. Everything from our Jenkins shared library to Java and Python applications reads it through generated clients, so they all stay in sync.' },
-  { p: 'For typed access we export the schema as OpenAPI and feed it to OpenAPI Generator, which creates the clients and models in each language we need, Groovy included. When the schema changes, we regenerate, and every consumer gets the new fields.' },
+  { p: 'For typed access we export the schema as OpenAPI and feed it to OpenAPI Generator, which creates the clients and models in each language we need, Groovy included. When the schema changes, we regenerate, and every consumer can pick up the new fields.' },
+  { p: 'The CUE export describes the data but not the API paths. A jq step between the export and the generator adds them, so what comes out is a client as well as the models.' },
   {
     code: `cue vet ./...
 cue export ./... --out json
 
-# schema to OpenAPI, then models for each language
+# schema to OpenAPI, add paths with jq, then generate for each language
 cue def schema.cue --out openapi+json -o openapi.json
-openapi-generator-cli generate -i openapi.json -g groovy -o clients/groovy
-openapi-generator-cli generate -i openapi.json -g java -o clients/java
-openapi-generator-cli generate -i openapi.json -g python -o clients/python`,
+jq '.paths["/applications"].get = {
+  operationId: "listApplications",
+  responses: {"200": {description: "ok", content: {"application/json": {schema:
+    {type: "array", items: {"$ref": "#/components/schemas/Application"}}}}}}
+}' openapi.json > api.json
+openapi-generator-cli generate -i api.json -g groovy -o clients/groovy
+openapi-generator-cli generate -i api.json -g java -o clients/java
+openapi-generator-cli generate -i api.json -g python -o clients/python`,
   },
   { p: 'The export is a plain JSON tree, so you can also pipe it into jq to build paths and reshape the data however a script needs.' },
   {

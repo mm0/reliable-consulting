@@ -31,7 +31,6 @@ const SIGNS = {
   'Manual changes.': ['Console clicks', 'Code + drift check'],
   'Mixed metadata.': ['Where, how, what in one pile', 'Split and versioned'],
   'Pets, not cattle.': ['Built around env names', 'Explicit values'],
-  'Profiles named after environments.': ['Named "qa" or "stage"', 'Named for what they do'],
   'Homegrown where a standard exists.': ['Custom code', 'Standard tool'],
   'Releases that depend on moving parts.': ['Reads a live branch', 'All in the artifact'],
 }

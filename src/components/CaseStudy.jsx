@@ -64,7 +64,13 @@ export default function CaseStudy() {
             if (b.list) {
               return (
                 <ul key={i}>
-                  {b.list.map(([lead, text]) => <li key={lead}><strong>{lead}</strong> {text}<SignFlow lead={lead} /></li>)}
+                  {b.list.map(([lead, text, example]) => (
+                    <li key={lead}>
+                      <strong>{lead}</strong> {text}
+                      {example && <ul><li>{example}</li></ul>}
+                      <SignFlow lead={lead} />
+                    </li>
+                  ))}
                 </ul>
               )
             }

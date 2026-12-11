@@ -3,7 +3,7 @@
 export const strategyPost = [
   { p: "Why can't we ever build something that just makes sense?" },
   { p: 'Most engineers have asked it. Usually the people who built the system would ask it too. The custom tooling that got a company here is often what slows it down next. Nobody did anything wrong. It just stopped being allowed to change.' },
-  { p: 'Those homegrown solutions are an accomplishment, often built before a standard answer existed. The trouble starts when they cannot evolve fast enough. Fragility and complexity grow, people prefer control over trust, and silos form. These are patterns I have seen, what I would try, and what I still do not know.' },
+  { p: 'Those homegrown solutions are an accomplishment, often built before a standard answer existed. Once they stop changing, fragility and complexity grow, people prefer control over trust, and silos form. These are patterns I have seen, what I would try, and what I still do not know.' },
 
   { h: 'Keep it at a simmer' },
   { p: 'Just enough steam to keep things moving without reaching a boiling point. SIMMER is also where I would want to end up.' },
@@ -22,8 +22,8 @@ export const strategyPost = [
       ['Everything central.', 'When every team’s settings live in one shared repo or one huge YAML file with no validation, every change is a risk. Applications can own their configuration through templates.'],
       ['Manual changes.', 'A setting changed by hand in a console is easy to lose and hard to explain later. Move it into code, then limit hand edits or check for drift so the code stays true.'],
       ['Mixed metadata.', 'Where an app runs, how it runs and what it is are different things. I split metadata into automation, runtime, deployment and application, and version each where it belongs.'],
-      ['Pets, not cattle.', 'Templates built around environment names make every move harder. Passing explicit values is easier.'],
-      ['Profiles named after environments.', 'Naming them for what they do, such as a small connection pool or a message consumer, lets you compose them at deploy time. Overrides are temporary fixes.'],
+      ['Pets, not cattle.', 'Templates built around environment names make every move harder. Passing explicit values is easier.',
+        'For example, name profiles for what they do, such as a small connection pool or a message consumer, not for an environment, so you can compose them at deploy time. Overrides are temporary fixes.'],
       ['Homegrown where a standard exists.', 'Unmaintained custom code often repeats what a framework or Terraform now does natively. The same goes for a web of custom starter libraries, where a bill of materials is often enough.'],
       ['Releases that depend on moving parts.', 'Everything a deploy needs, database changes included, belongs in the artifact, so a release never depends on a branch that can move.'],
     ],

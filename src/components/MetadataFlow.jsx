@@ -25,7 +25,7 @@ export default function MetadataFlow() {
         <div className="flow-col">
           <Arrow label="cue def" />
           <Node title="OpenAPI" sub="the schema" />
-          <Arrow label="OpenAPI Generator" />
+          <Arrow label="jq adds paths, then OpenAPI Generator" />
           <Node title="Typed clients and models" sub="Groovy, Java, Python" />
         </div>
       </div>
